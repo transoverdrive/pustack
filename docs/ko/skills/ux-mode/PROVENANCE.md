@@ -1,0 +1,227 @@
+# 출처와 이용 조건
+
+`ux-mode`, `ux-copy`, `ux-accessibility` 세 스킬과 `skills/poteto-mode/playbooks/ui-conformance.md`의 외부 출처다. 만들고 고칠 때만 쓰며 실행 중에 읽지 않는다.
+
+- 조회일은 따로 적지 않은 행 모두 2026-12-14다(「방법을 빌린 저장소」 절은 그 절 머리에 적은 날짜). 그날 적은 절을 열어 본문과 대조했다.
+- **처리:** `copy` 그대로 복사, `rewrite` 뜻을 다시 씀, `structure` 구조만 씀, `quote` 짧은 인용, `external-tool` 배포물에 넣지 않고 밖에서 열거나 실행함. 함께 넣은 shadcn/ui와 Base UI 문서는 `copy`다. `references/systems/hig/`의 파일과 `material/`의 일부는 요약이지만 원문에서 가져왔거나 원문에 가까운 문장도 들어 있다.
+- 이 표에 없는 절차, 기록 위치, 판정 방식, anti-slop 패턴과 craft의 조형 질문은 이 스킬이 정한 작업 규칙이며 외부 사실을 주장하지 않는다.
+- 기준을 고치면 해당 행의 판본과 조회일도 고친다.
+
+## 이용 조건
+
+| 표기 | 뜻 |
+|---|---|
+| W3C Document License, W3C/WAI | 출처를 밝힌 복제는 되지만 수정본 배포는 제한된다. 의역과 링크만 쓴다 |
+| Apple | 재사용 허가가 적혀 있지 않고 사이트 약관이 복제와 번역을 제한한다. 원문은 Apple Inc. 소유이며 MIT 적용 대상이 아니다. 의역과 링크만 쓴다. 다만 `references/systems/hig/`에는 원문에 가까운 문장도 있다(패키지 루트 `NOTICE.md`) |
+| Android | 문서 CC BY 2.5, 코드 예제 Apache-2.0(따로 적힌 것 제외) |
+| Google 약관 | 도움말. 별도 재사용 허가를 찾지 못했다 |
+| NN/G | All Rights Reserved. 짧은 인용과 링크만 허용한다 |
+| OGL v3.0 | 출처를 밝히면 재사용할 수 있다(따로 적힌 것 제외) |
+| Unicode | 데이터와 소프트웨어는 Unicode License v3. 문서는 의역과 링크만 쓴다 |
+| 확인 안 함 | 이용 조건을 열지 않았다. 의역과 링크만 쓰며, 복사하려면 먼저 확인한다 |
+
+## 접근성
+
+| 파일·절 | 출처 | URL | 판본·갱신일 | 이용 조건 | 처리 |
+|---|---|---|---|---|---|
+| a11y.md 전체, ux-accessibility 절차 2 | WCAG 2.2, 각 SC·용어·§5.2 | <https://www.w3.org/TR/WCAG22/> | Recommendation 2024-12-12 | W3C Document License | rewrite |
+| a11y.md 이름·역할·값 | APG Read Me First 「No ARIA is better than Bad ARIA」 | <https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/> | 갱신일 미표시 | W3C/WAI | rewrite |
+| a11y.md 이름·역할·값 | APG Disclosure, Button 「Keyboard Interaction」 | <https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/> , <https://www.w3.org/WAI/ARIA/apg/patterns/button/> | 갱신일 미표시 | W3C/WAI | rewrite |
+| a11y.md 키보드·포커스·모달 | APG Dialog (Modal) | <https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/> | 갱신일 미표시 | W3C/WAI | rewrite |
+| a11y.md 키보드·포커스·모달 | Understanding 2.4.11 | <https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html> | 2026-06-15 | W3C/WAI | rewrite |
+| a11y.md 대비 | Understanding 1.4.3, 1.4.11 | <https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html> , <https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html> | 둘 다 2026-11-16 | W3C/WAI | rewrite |
+| a11y.md 폼 오류 | Understanding 3.3.1, 3.3.2 | <https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html> , <https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html> | 둘 다 2026-11-02 | W3C/WAI | rewrite |
+| a11y.md 모션, 상태 알림 | Understanding 2.3.3, 4.1.3 | <https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html> , <https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html> | 2025-09-16, 2026-10-04 | W3C/WAI | rewrite |
+| a11y.md 대비, 폼 오류(네이티브) | WCAG2ICT, SC 1.4.3·1.4.4·2.5.8·3.3.1~3.3.3 | <https://www.w3.org/TR/wcag2ict-22/> | Group Note 2025-12-11 | W3C Document License | rewrite |
+| ux-accessibility 절차 4 | WAI Easy Checks 도입부, Selecting Tools | <https://www.w3.org/WAI/test-evaluate/preliminary/> , <https://www.w3.org/WAI/test-evaluate/tools/selecting/> | 2023-08-09, 2024-05-13 | W3C/WAI | rewrite |
+| a11y.md Apple 표면, 대비, 터치 | Apple HIG Accessibility | <https://developer.apple.com/design/human-interface-guidelines/accessibility> | 변경 기록 2025-06-09 | Apple | rewrite |
+| a11y.md 터치 | Apple HIG Buttons | <https://developer.apple.com/design/human-interface-guidelines/buttons> | 2025-12-16 | Apple | rewrite |
+| a11y.md 터치, 글자 확대 | Apple HIG Typography | <https://developer.apple.com/design/human-interface-guidelines/typography> | 2025-12-16 | Apple | rewrite |
+| a11y.md Apple 표면 | Apple HIG VoiceOver | <https://developer.apple.com/design/human-interface-guidelines/voiceover> | 2025-03-07 | Apple | rewrite |
+| a11y.md 대비 | Apple HIG Dark Mode | <https://developer.apple.com/design/human-interface-guidelines/dark-mode> | 2024-08-06 | Apple | rewrite |
+| a11y.md 폼 오류 | Apple HIG Entering data, Text fields | <https://developer.apple.com/design/human-interface-guidelines/entering-data> , <https://developer.apple.com/design/human-interface-guidelines/text-fields> | 2023-06-21, 2023-06-05 | Apple | rewrite |
+| a11y.md 대비, 글자 확대, 모션 | App Store Connect 도움말: Sufficient Contrast, Larger Text, Reduced Motion evaluation criteria | <https://developer.apple.com/help/app-store-connect/manage-app-accessibility/sufficient-contrast-evaluation-criteria> (나머지는 `larger-text-`, `reduced-motion-`으로 시작) | 갱신일 미표시 | Apple | rewrite |
+| a11y.md 터치, 대비 | Android Make apps more accessible | <https://developer.android.com/guide/topics/ui/accessibility/apps> | 2026-12-09 | Android | rewrite |
+| a11y.md 터치(최소 글자) | Android Design, Accessibility | <https://developer.android.com/design/ui/mobile/guides/foundations/accessibility> | 2026-11-30 | Android | rewrite |
+| a11y.md 대비, 터치 | Android Core app quality 「Accessibility」 | <https://developer.android.com/docs/quality-guidelines/core-app-quality> | 2026-12-02 | Android | rewrite |
+| a11y.md Android 표면 | Android Test your app's accessibility | <https://developer.android.com/guide/topics/ui/accessibility/testing> | 2026-10-23 | Android | rewrite |
+| a11y.md 폼 오류, 상태 알림 | Compose Semantics 「Error components」, live region 절 | <https://developer.android.com/develop/ui/compose/accessibility/semantics> | 2026-12-09 | Android | rewrite |
+| a11y.md 폼 오류 | AccessibilityNodeInfo `setError`, `setContentInvalid` | <https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo> | 2026-12-04 | Android | rewrite |
+| a11y.md 글자 확대 | Android 14 Features 「Non-linear font scaling to 200%」 | <https://developer.android.com/about/versions/14/features> | 2026-12-04 | Android | rewrite |
+| a11y.md 대비, 터치, 확대 | Android Accessibility Help: Color contrast, Touch target size, Text scaling | <https://support.google.com/accessibility/android/answer/7158390> , <https://support.google.com/accessibility/android/answer/7101858> , <https://support.google.com/accessibility/android/answer/12159181> | 갱신일 미표시 | Google 약관 | rewrite |
+| a11y.md 모션 | Android 도움말 「Remove animations」 | <https://support.google.com/accessibility/android/answer/11183305> | 갱신일 미표시 | Google 약관 | rewrite |
+| a11y.md 대비(투명도·대비 설정) | Apple HIG Materials 「Liquid Glass」(투명도 줄이기·대비 높이기 설정에 따라 재질의 표현이 달라질 수 있음). 대비 높이기의 조건은 위 HIG Accessibility 행 | <https://developer.apple.com/design/human-interface-guidelines/materials> | 변경 기록 2025-09-09 | Apple | rewrite |
+| a11y.md 대비(웹 설정) | MDN `prefers-reduced-transparency`, `prefers-contrast` | <https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-transparency> , <https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-contrast> | 2026-12-18 조회 | MDN(CC BY-SA 2.5) | rewrite |
+
+## 문구와 일반 UX
+
+| 파일·절 | 출처 | URL | 판본·갱신일 | 이용 조건 | 처리 |
+|---|---|---|---|---|---|
+| copy.md 조사, 수량 | 국립국어원 한글 맞춤법 제41·43항과 해설 | <https://korean.go.kr/kornorms/regltn/regltnView.do> | 고시 제2017-12호, 2017-03-28 시행 | 열어 본 화면에 이용 조건 표시를 찾지 못함 | rewrite |
+| copy.md 조사, 수량 | 「한글 맞춤법·표준어 규정 해설」 제41항(PDF 101쪽), 제43항(103~105쪽) | <https://www.korean.go.kr/attachFile/%ED%95%9C%EA%B8%80%EB%A7%9E%EC%B6%A4%EB%B2%95%20%ED%91%9C%EC%A4%80%EC%96%B4%EA%B7%9C%EC%A0%95%20%ED%95%B4%EC%84%A4.pdf> | 2018-12-21 발행 | 추출한 글자에서 찾지 못함 | rewrite |
+| copy.md 조사, 수량(판본) | 국가법령정보센터 한글 맞춤법 | <https://www.law.go.kr/행정규칙/한글맞춤법> | 현행 2017-03-28 | 확인 안 함 | rewrite |
+| copy.md 조사, 수량(판본) | 어문 규범 항별 연혁, 시행일순 첫 화면 | <https://korean.go.kr/kornorms/history/historyList.do> | 최신 항목 2017-03-28 | 위와 같음 | rewrite |
+| copy.md 완전한 메시지 | ICU Formatting Messages 「Overview」·「Complex Argument Types」·「Quoting/Escaping」 | <https://unicode-org.github.io/icu/userguide/format_parse/messages/> | 갱신일 표시 없음 | Unicode | rewrite |
+| copy.md 수량 | CLDR 49 Language Plural Rules, ko | <https://www.unicode.org/cldr/charts/49/supplemental/language_plural_rules.html#ko> | CLDR 49, 2026-10-22 | Unicode | rewrite |
+| copy.md 통화 | CLDR 49 지역·통화 자료, KRW | <https://www.unicode.org/cldr/charts/49/supplemental/detailed_territory_currency_information.html> | CLDR 49 | Unicode | rewrite |
+| copy.md 숫자·통화 | CLDR Number and currency patterns 「Types of Number Patterns」 | <https://cldr.unicode.org/translation/number-currency-formats/number-and-currency-patterns> | 갱신일 표시 없음 | Unicode | rewrite |
+| copy.md 퍼센트 | UTS #35 Part 3 숫자 기호·패턴 문자 | <https://www.unicode.org/reports/tr35/tr35-numbers.html> | 조회 때의 최신판 | Unicode | rewrite |
+| copy.md 퍼센트 | ICU Number Skeletons 「Examples」·「Unit」 | <https://unicode-org.github.io/icu/userguide/format_parse/numbers/skeletons.html> | 갱신일 표시 없음 | Unicode | rewrite |
+| copy.md 날짜와 시간대 | UTS #35 Part 4 「Using Time Zone Names」 | <https://www.unicode.org/reports/tr35/tr35-79/tr35-dates.html> | CLDR 49, 2026-10-21 | Unicode | rewrite |
+| copy.md 날짜와 시간대 | CLDR Date/Time Patterns | <https://cldr.unicode.org/translation/date-time/date-time-patterns> | 갱신일 표시 없음 | Unicode | rewrite |
+| copy.md 날짜와 시간대 | W3C Working with Time and Timezones §3.4.1·§3.4.3 | <https://www.w3.org/TR/timezone/> | Group Note Draft, 2026-11-20 | W3C Document License | rewrite |
+| copy.md 길이와 문자 경계 | UAX #29 §3, GB6~8·GB11 | <https://www.unicode.org/reports/tr29/tr29-49.html> | rev. 49, 2026-09-01 | Unicode | rewrite |
+| copy.md 라벨·톤·오류·빈 상태 | Apple HIG Writing 「Getting started」·「Best practices」 | <https://developer.apple.com/design/human-interface-guidelines/writing> | 2025-12-16 | Apple | rewrite |
+| copy.md 적용 범위·라벨·톤, ux-principles.md 자명성 | GOV.UK Writing for user interfaces | <https://www.gov.uk/service-manual/design/writing-for-user-interfaces> | 2018-04-16 | OGL v3.0 | rewrite |
+| copy.md 적용 범위(대시) | GOV.UK 스타일 안내 A to Z, 날짜·시간 범위 | <https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/> | 확인 안 함 | 확인 안 함 | rewrite |
+| copy.md 오류, states.md 입력 보존, review 「문제 찾기」 | GOV.UK Error message | <https://design-system.service.gov.uk/components/error-message/> | 갱신일 표시 없음 | OGL v3.0 | rewrite |
+| copy.md 존대와 톤 | 토스 에러 메시지 시스템 글 | <https://toss.tech/article/introducing-toss-error-message-system> | 날짜 확인 안 함 | 확인 안 함 | structure |
+| copy.md 방어적 표현, anti-slop.md 기만적 패턴 | NN/G Deceptive Patterns | <https://www.nngroup.com/articles/deceptive-patterns/> | 2023-12-01 | NN/G | quote(예문), rewrite |
+| anti-slop.md 기만적 패턴 | Deceptive Patterns 「Types」 | <https://www.deceptive.design/types> | 표시 없음(©2026) | 출처 표시 요구 | rewrite |
+| ux-principles.md 관행, states.md 피드백, review 「문제 찾기」 | NN/G 10 Usability Heuristics #1~#10 | <https://www.nngroup.com/articles/ten-usability-heuristics/> | 2024-01-30 검토 | NN/G | rewrite |
+| ux-principles.md 훑어 읽기 | NN/G First 2 Words | <https://www.nngroup.com/articles/first-2-words-a-signal-for-scanning/> | 2009-04-06 | NN/G | rewrite |
+| ux-principles.md 인지 부담 | Miller 1956 | <https://psychclassics.yorku.ca/Miller/> | 1956 | 확인 안 함 | rewrite |
+| ux-principles.md 인지 부담 | Chernev 외 2015, 중재 요인 절·「Discussion」 | <https://chernev.com/wp-content/uploads/2017/02/ChoiceOverload_JCP_2015.pdf> | JCP 25(2) | © 2014 Society for Consumer Psychology | rewrite |
+| ux-principles.md 인지 부담 | NN/G Progressive Disclosure 「Usability Criteria」 | <https://www.nngroup.com/articles/progressive-disclosure/> | 2006-12-03 | NN/G | rewrite |
+| ux-principles.md 그룹화 | W3C Page Structure | <https://www.w3.org/WAI/WCAG2/supplemental/patterns/o2p03-page-structure/> | 2022-01 게시 | W3C/WAI | rewrite |
+| ux-principles.md 그룹화 | W3C White Spacing | <https://www.w3.org/WAI/WCAG2/supplemental/patterns/o3p10-whitespace/> | 2022-01 게시 | W3C/WAI | rewrite |
+| ux-principles.md 그룹화 | NN/G Proximity | <https://www.nngroup.com/articles/gestalt-proximity/> | 2020-08-02 | NN/G | rewrite |
+| ux-principles.md 그룹화, 자명성 | NN/G Similarity | <https://www.nngroup.com/articles/gestalt-similarity/> | 2020-09-06 | NN/G | rewrite |
+| ux-principles.md 그룹화 | NN/G Common Region | <https://www.nngroup.com/articles/common-region/> | 2020-07-12 | NN/G | rewrite |
+| ux-principles.md 배치 | NN/G Fitts's Law 「Applications to UX」 | <https://www.nngroup.com/articles/fitts-law/> | 2022-07-31 | NN/G | rewrite |
+| ux-principles.md 컨트롤 | APG Switch | <https://www.w3.org/WAI/ARIA/apg/patterns/switch/> | 확인 안 함 | W3C/WAI | rewrite |
+| ux-principles.md 컨트롤 | APG Checkbox | <https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/> | 확인 안 함 | W3C/WAI | rewrite |
+| ux-principles.md 컨트롤 | APG Tabs | <https://www.w3.org/WAI/ARIA/apg/patterns/tabs/> | 확인 안 함 | W3C/WAI | rewrite |
+| ux-principles.md 컨트롤 | Apple Segmented controls | <https://developer.apple.com/design/human-interface-guidelines/segmented-controls> | 2023-06-21 | Apple | rewrite |
+| ux-principles.md 컨트롤 | Apple Toggles | <https://developer.apple.com/design/human-interface-guidelines/toggles> | 2024-03-29 | Apple | rewrite |
+| ux-principles.md 컨트롤 | GOV.UK Date input | <https://design-system.service.gov.uk/components/date-input/> | 갱신일 표시 없음 | OGL v3.0 | rewrite |
+| flow-ia.md 닫기와 뒤로 | Android Principles of navigation | <https://developer.android.com/guide/navigation/principles> | 2026-11-06 | Android | rewrite |
+| flow-ia.md 오버레이 | APG Dialog (Modal) | <https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/> | 확인 안 함 | W3C/WAI | rewrite |
+| flow-ia.md 오버레이 | APG Tooltip | <https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/> | 합의 전 작업 중 | W3C/WAI | rewrite |
+| flow-ia.md 오버레이 | Apple Sheets | <https://developer.apple.com/design/human-interface-guidelines/sheets> | 2026-03-24 | Apple | rewrite |
+| flow-ia.md 오버레이 | Apple Modality | <https://developer.apple.com/design/human-interface-guidelines/modality> | 2023-12-05 | Apple | rewrite |
+| flow-ia.md 오버레이 | Apple Popovers | <https://developer.apple.com/design/human-interface-guidelines/popovers> | 확인 안 함 | Apple | rewrite |
+| flow-ia.md 오버레이 | Android Bottom sheets | <https://developer.android.com/develop/ui/compose/components/bottom-sheets> | 2026-12-09 | Android | rewrite |
+| flow-ia.md 오버레이 | Android Drawer | <https://developer.android.com/develop/ui/compose/components/drawer> | 2026-12-09 | Android | rewrite |
+| flow-ia.md 목록 방식 | NN/G Infinite Scrolling | <https://www.nngroup.com/articles/infinite-scrolling-tips/> | 2022-09-04 | NN/G | rewrite |
+| states.md 처리와 피드백 | Apple Progress indicators | <https://developer.apple.com/design/human-interface-guidelines/progress-indicators> | 2023-09-12 | Apple | rewrite |
+| states.md 처리와 피드백 | NN/G Skeleton Screens 101 | <https://www.nngroup.com/articles/skeleton-screens/> | 2023-06-04, 2026-09-02 검토 | NN/G | rewrite |
+| states.md 처리와 피드백 | NN/G Response Times | <https://www.nngroup.com/articles/response-times-3-important-limits/> | 1993-01-01, 2014 보충 | NN/G | rewrite |
+| states.md 위험 행동 | WCAG 2.2 SC 3.3.4 | <https://www.w3.org/TR/WCAG22/#error-prevention-legal-financial-data> | 2024-12-12 | W3C Document License | rewrite |
+| states.md 위험 행동 | Understanding 3.3.4 | <https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html> | 2025-09-16 | W3C/WAI | rewrite |
+| states.md 위험 행동 | NN/G Confirmation Dialogs | <https://www.nngroup.com/articles/confirmation-dialog/> | 2018-02-18, 2026-08-07 검토 | NN/G | rewrite |
+| craft.md 모션 | Apple Motion | <https://developer.apple.com/design/human-interface-guidelines/motion> | 2025-09-09 | Apple | rewrite |
+| craft.md 햅틱 | Apple Playing haptics | <https://developer.apple.com/design/human-interface-guidelines/playing-haptics> | 2024-05-07 | Apple | rewrite |
+| craft.md 데이터 | Apple Charting data | <https://developer.apple.com/design/human-interface-guidelines/charting-data> | 2022-09-23 | Apple | rewrite |
+| craft.md 적응(줄바꿈) | W3C 한글 조판 요구사항 §7.1.1 | <https://www.w3.org/TR/klreq/> | Group Note Draft, 2026-03-21 | W3C Document License | rewrite |
+| review 「문제 찾기」 | NN/G How to Conduct a Heuristic Evaluation | <https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/> | 2023-06-25 | NN/G | structure |
+| review 「문제 찾기」 | NN/G Severity Ratings | <https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/> | 1994-11-01 | NN/G | structure |
+| review 「문제 찾기」 | Apple Design principles | <https://developer.apple.com/design/human-interface-guidelines/design-principles> | 2026-06-08 | Apple | rewrite |
+| review 「문제 찾기」 | GOV.UK Design Principles #3·#9 | <https://www.gov.uk/guidance/government-design-principles> | 확인 안 함 | OGL v3.0 | rewrite |
+| states.md 처리와 피드백 | GOV.UK Button 「Disabled buttons」 | <https://design-system.service.gov.uk/components/button/> | 갱신일 표시 없음 | OGL v3.0 | rewrite |
+
+## 표면, 토큰, DS 운영
+
+| 파일·절 | 출처 | URL | 판본·갱신일 | 이용 조건 | 처리 |
+|---|---|---|---|---|---|
+| surfaces.md 스택별 일반 안내 | React Native: Platform-Specific Code, View Style Props, Text Style Props, Switch | <https://reactnative.dev/docs/platform-specific-code> , <https://reactnative.dev/docs/view-style-props> , <https://reactnative.dev/docs/text-style-props> , <https://reactnative.dev/docs/switch> | 2026-12-09 | 확인 안 함 | rewrite |
+| surfaces.md 스택별 일반 안내 | Android: Preview your UI | <https://developer.android.com/develop/ui/compose/tooling/previews> | 2026-12-09 | Android | rewrite |
+| surfaces.md 스택별 일반 안내 | Apple: Previews in the canvas, Running your app on simulated or physical devices, Device Hub | <https://developer.apple.com/documentation/xcode/interacting-with-previews-in-the-canvas> , <https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices> , <https://developer.apple.com/documentation/xcode/device-hub> | 표시 없음 | Apple | rewrite |
+| surfaces.md sandbox | Expo: Router notation, Core concepts, Protected routes, Tree shaking | <https://docs.expo.dev/router/basics/notation/> , <https://docs.expo.dev/router/basics/core-concepts/> , <https://docs.expo.dev/router/advanced/protected/> , <https://docs.expo.dev/guides/tree-shaking/> | 2026-02-26, 2026-07-28, 2026-12-11, 2026-10-01 | 확인 안 함 | rewrite |
+| surfaces.md sandbox | Android: Configure build variants | <https://developer.android.com/build/build-variants> | 2026-12-04 | Android | rewrite |
+| surfaces.md 증거 사다리 | axe-core README | <https://github.com/dequelabs/axe-core> | 기본 브랜치 | MPL-2.0(실행하는 제품이 관리) | external-tool |
+| surfaces.md 증거 사다리 | Apple: Performing accessibility audits for your app | <https://developer.apple.com/documentation/accessibility/performing-accessibility-audits-for-your-app> | 표시 없음(iOS 17 이상 API) | Apple | external-tool |
+| surfaces.md 증거 사다리 | Android: Test your Compose accessibility | <https://developer.android.com/develop/ui/compose/accessibility/testing> | 2026-12-09(Compose 1.8.0부터) | Android | external-tool |
+| surfaces.md 캡처 매트릭스 | App Store Connect: Screenshot specifications. 390×844는 1170×2532픽셀을 3배율로 나눈 값 | <https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/> | 표시 없음 | Apple | rewrite |
+| tokens.md 토큰 층과 기존 구조 | Material 3: Design tokens | <https://m3.material.io/foundations/design-tokens/overview> | 표시 없음 | Apache-2.0 또는 CC BY 4.0 | rewrite |
+| tokens.md 토큰 층과 기존 구조 | Design Tokens Format Module 2025.10, Alias | <https://www.designtokens.org/tr/2025.10/format/> | 2025-10-28 | W3C Community Final Specification Agreement | rewrite |
+| base-ds.md 기반 DS 선택 | Apple HIG: Designing for iOS | <https://developer.apple.com/design/human-interface-guidelines/designing-for-ios> | 표시 없음 | Apple | rewrite |
+| base-ds.md 기반 DS 선택 | Android: Material Components | <https://developer.android.com/design/ui/mobile/guides/components/material-overview> | 2023-12-20 | Android | rewrite |
+| ds-governance.md 플랫폼별 운영 | Android: System bars, Predictive back | <https://developer.android.com/design/ui/mobile/guides/foundations/system-bars> , <https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture> | 2026-12-09, 2026-12-04 | Android | rewrite |
+| ds-governance.md 수명과 버전 | Semantic Versioning. 값 조정을 PATCH로 보는 대응은 이 스킬의 결정 | <https://semver.org/> | 2.0.0 | 확인 안 함 | rewrite |
+| ds-governance.md 준수 검사 수단 | eslint-plugin-react-native `no-color-literals`(ESLint 9까지) | <https://github.com/Intellicode/eslint-plugin-react-native/blob/master/docs/rules/no-color-literals.md> | 5.0.0, 2024-12-30 | MIT | external-tool |
+| ds-governance.md 준수 검사 수단 | eslint-plugin-tailwindcss `no-arbitrary-value`(Tailwind 4, ESLint 9·10) | <https://github.com/francoismassart/eslint-plugin-tailwindcss/blob/v4/docs/rules/no-arbitrary-value.md> | 4.4.0 | MIT | external-tool |
+| ds-governance.md 준수 검사 수단 | ESLint `no-restricted-syntax` | <https://github.com/eslint/eslint/blob/main/docs/src/rules/no-restricted-syntax.md> | 10.17.0 | MIT | external-tool |
+
+## 실행 중에 여는 외부 자료
+
+본문에는 들어가는 URL만 적고 확인한 커밋과 조건은 여기에 둔다. 처리는 모두 `external-tool`이다. 라이선스는 저장소 파일에 적힌 것이며, 그 안의 브랜드·서체·화면 이미지의 권리까지 뜻하지 않는다.
+
+### `direction.md`
+
+| 자료 | URL | 확인한 커밋 | 이용 조건 |
+|---|---|---|---|
+| Hallmark | <https://github.com/Nutlope/hallmark/blob/main/skills/hallmark/references/themes/index.json> | `04977e15f3dfd6ee4b74c887dac3eb52665d6c92` | MIT |
+| huashu-design, 모바일 방향 | <https://github.com/alchaincyf/huashu-design/blob/master/references/design-styles.md> | `43dc901889c24750a5661fd8defdd98695c57155` | MIT |
+| huashu-design, 인앱 표현 | <https://github.com/alchaincyf/huashu-design/blob/master/references/app-paradigms.md> | 위와 같음 | MIT |
+| Meliwat | <https://github.com/Meliwat/awesome-ios-design-md/tree/main/design-md> | `5d3aeca239caef3ea4080034eb22ab87cc77fa24` | MIT. 브랜드와 전용 서체는 각 소유자의 것이라고 README가 밝힘 |
+| ui-craft | <https://github.com/Achref23illi/ui-craft/blob/master/refs/INDEX.md> | `ecee767b007189d5d2866f4d4cebb2fb0d6df6bf` | MIT는 글·스크립트·자체 이미지에만 적용. 앱 화면 캡처는 각 회사 소유이고 학습·참고용이라고 README가 밝힘 |
+| Best-Flutter | <https://github.com/mitesh77/Best-Flutter-UI-Templates/tree/master/best_flutter_ui_templates/lib> | `c85450cb4367742e879ebfae6cda2b7b4da1c3cd` | MIT 문구를 고쳐 쓴 것. 판매 목적이 아니라는 문장이 붙어 있어 표준 MIT로 적지 않음 |
+| Now in Android | <https://github.com/android/nowinandroid/blob/main/app-nia-catalog/src/main/kotlin/com/google/samples/apps/niacatalog/ui/Catalog.kt> | `2982e63cb691ad49cd009aab43dc206fee6699c2` | Apache-2.0 |
+| Wonderous | <https://github.com/gskinnerTeam/flutter-wonderous-app/tree/main/lib/ui> | `30ccc36a276223ebbb85dbb290d6ff2facf001ed` | MIT |
+| TASTE | <https://github.com/Leonxlnx/taste-skill/blob/12af471f627f866411b4bd785b19646d3672784c/skills/taste-skill/library/app.json> | 읽을 커밋 `12af471f627f866411b4bd785b19646d3672784c`. 최신은 `952435f63acece7d2fcb4b4d3c1786c1c43603e0` | MIT(두 커밋 모두) |
+| K-style | <https://github.com/vmc-inner-circle/k-style-ui-ux/tree/main/plugins/k-style-ui-ux/core/foundation/palettes> | `fbfff1126d85de9dd535c6bf76f25bc66b105203` | MIT |
+| UI UX Pro Max | <https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/typography.csv> | `dc798091282c826f85948d65968ac75492e62b9d` | MIT |
+| Impeccable | <https://github.com/pbakaus/impeccable/blob/main/crates/context/src/palette_data.rs> | `f62fb69834780a3794a15656a1121ed51e915c05` | Apache-2.0, `NOTICE.md` 있음 |
+| MotionSites | <https://github.com/Motionsites-AI/claude-skill/blob/main/plugins/motionsites-web-builder/skills/motionsites-web-builder/references/techniques/INDEX.md> | `a57e6d245ec4982fd804db5ac38711569bdfd094` | 지침·참조·스크립트는 MIT. `examples`와 `media`는 저작권이 따로 있고 재판매·재배포 금지 |
+| XIAS | <https://github.com/plugin87/ux-ui-agent-skills/blob/main/design-systems/library.json> | `d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6` | MIT |
+| awesome-design-md | <https://github.com/VoltAgent/awesome-design-md/tree/main/design-md> | `f263c872e7ca1d41581cfee762df0017ce9018cc` | MIT. 사이트의 시각 정체성은 소유를 주장하지 않는다고 README가 밝힘 |
+
+### `base-ds.md`
+
+| 자료 | URL | 확인한 커밋 | 이용 조건 |
+|---|---|---|---|
+| SEED | <https://seed-design.io/llms.txt> | `c9df82e6994ad92a52897045b573747441d3908a` | Apache-2.0(저장소) |
+| Montage | <https://montage.wanted.co.kr/docs/getting-started> | web `c18d874f07bd81ac148d9d97da18c8ae559a5061`, ios `f08e75a90c5e0df1db91615a4eb179cde8ed89eb`, android `6b024989a5d5892fc5ae63b93dcce8e964d631ad` | MIT(이용 약관 2항). 로고와 브랜드 자산은 별도 지침 |
+| Material Design | <https://m3.material.io/get-started> | 해당 없음 | Material 3 콘텐츠와 자원은 Apache 2.0 또는 CC BY 4.0(같은 페이지) |
+| Apple HIG | <https://developer.apple.com/design/human-interface-guidelines/> | 해당 없음 | 이용 조건은 열지 않음 |
+| Apple Design Resources | <https://developer.apple.com/design/resources/> | 해당 없음 | 페이지 본문에 자원별 라이선스 문구 없음. 내려받지 않아 미확인 |
+
+## 방법을 빌린 저장소
+
+문장은 새로 썼다(`rewrite`). 이 절의 조회일은 2026-11-30(라이선스 표시 확인)이고, 행에 조회일을 적은 경우는 그 날짜다.
+
+| 파일·절 | 빌린 방법 | 저장소 | 라이선스 |
+|---|---|---|---|
+| `realize` 「표면 확인」 | 고치기 전의 행동·입력·이동 경로를 적고 고친 뒤 대조 | `Nutlope/hallmark` | MIT |
+| surfaces.md 「mock 격리」, `flow` 절차 2, direction.md 「방향 원천과 기준선」 | 예시 값 한 벌, 만드는 대상의 전 과정으로 빠진 화면 찾기, 되풀이해 본 것만 관례로 | `vmc-inner-circle/k-style-ui-ux` | MIT |
+| surfaces.md 「스택별 일반 안내」, craft.md 「모션·적응」, direction.md 「방향 원천과 기준선」 | 표준 컨트롤 먼저, 자주 하는 동작의 모션, 움직이는 상태로 관측, 질문을 정한 참고 앱 조사 | `Appllama/appllama-skills` | MIT |
+| `review` 절차 3, `skills/poteto-mode/playbooks/ui-conformance.md` 6, tokens.md 「토큰 층과 기존 구조」 | 기준에 연결되는 지적만 필수, 실제로 쓰는 토큰만 근거로 | `ibelick/ui-skills` | MIT |
+| `review` 절차 3, `skills/poteto-mode/playbooks/ui-conformance.md` 6 | 눈으로 보는 판정 뒤에 기계 검사를 합침 | `pbakaus/impeccable` | Apache-2.0 |
+| copy.md 「원문 보존과 Slop 표현」 | 지우는 글자가 유일한 이름이면 접근성 이름으로 남김(WCAG 4.1.2·1.1.1) | `felipebasurto/unslop-ui` | MIT |
+| states.md 「처리와 피드백」, flow-ia.md 「오버레이와 알림」 | 이유 없는 비활성 행동, modal 위 modal을 피함(GOV.UK Button, Apple Modality로 확인) | `carmahhawwari/ui-design-brain` | 표시가 엇갈려 문구를 쓰지 않음 |
+| direction.md 「thesis」 | 제품 이름을 경쟁 제품으로 바꿔 보는 질문 | `Leonxlnx/taste-skill` | MIT |
+| direction.md 「thesis」 | 형용사 대신 토큰 역할이나 행동으로 적기 | `Motionsites-AI/claude-skill` | 지침 MIT. 예시·미디어는 재배포 금지 |
+| craft.md 「모션·적응」, a11y.md 「대비와 색 단독 의미」 | 누르는 순간의 피드백과 1:1 추적, 전환 중 다시 잡기, 들어온 길로 나가기와 연 요소 쪽에서 나타나기, 햅틱·소리의 동시성과 절제, 투명도·대비 설정 대응(2026-12-18 조회, 커밋 `82d613b20ae1ef6e8c1951232d8f8edabf784f95`, `skills/apple-design`. 스프링 수치·공식은 가져오지 않음) | `emilkowalski/skills` | MIT |
+| flow-ia.md 「화면 골격」, states.md 「상태 후보」, copy.md 「행동 라벨과 용어」 | 목적 기여도로 구획 순서 정하기, 확인 화면의 입력 자리, 중복 정보·진입점, 적은 기록, 도착지를 알리는 라벨(2026-12-19 조회. 「한 곳에만」·「인라인 편집 우선」 같은 일괄 규칙은 이유나 조건으로 판단하는 기준으로 바꿈) | 사용자 제공 문서 「UX 위계 검토」(`muse-ux-skill.md`) | 원출처·라이선스 미확인 |
+| ux-principles.md 「인지 부담과 선택」 | 뒤 입력의 규칙을 바꾸는 선택을 앞에, 빠져나갈 답(2026-12-20 조회, 커밋 `fbfff1126d85de9dd535c6bf76f25bc66b105203`, `core/references/principles.md` 14) | `vmc-inner-circle/k-style-ui-ux` | MIT |
+| copy.md 「길이와 문자 경계」 | 숫자·금액·날짜는 자르지 않기(2026-12-20 조회, 커밋 `82d613b20ae1ef6e8c1951232d8f8edabf784f95`, `skills/break-ui`) | `emilkowalski/skills` | MIT |
+| craft.md 「모션·적응」 | 값이 바뀌거나 내용이 늦게 올 때의 밀림(2026-12-20 조회, 커밋 `2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a`, `skills/better-typography`·`skills/break`. 글꼴 속성은 가져오지 않음) | `jakubkrehel/skills` | MIT |
+| states.md 「상태 후보」 | 세션을 확인하기 전에 로그인 화면을 보이지 않기(2026-12-20 조회, 커밋 `7682d2c38224e35366029dfac57e22d64d17f9f8`, `skills/appllama-app-design-skill`) | `Appllama/appllama-skills` | MIT |
+| states.md 「상태 후보」 | 권한을 맥락에서 묻기(2026-12-20 조회, 커밋 `eb3fb3a0dccdd957c53a48a28c258cd9163d942b`, `SKILL.md`. 로그인을 늦추라는 규칙은 제품 결정으로 둠) | `dickwu/apple-design-skill` | 지침 MIT. Apple 원문은 대상이 아님 |
+| direction.md 「thesis」, craft.md 「이미지·아이콘·데이터」·「웹 랜딩·브랜드 페이지」, anti-slop.md 「패턴 판정」의 전면 카드화 예와 새 행 4개, `review` 「여섯 축」의 조형과 Slop 질문, `handoff` 절차 4의 화면 에셋, copy.md 「제품 화면 문구」 | 웹 랜딩의 섹션별 할 일·첫 화면 위계·히어로와 첫 화면 높이·이미지 선택·랜딩 모션 점검·대표 이미지 인계 항목, Slop 실패 패턴, 제품 화면의 실무 문구, 리뷰 질문(2026-12-22 조회. 서체·색 개수, 모션 개수·라이브러리, 카드 없는 배치 기본, 「award-level」 같은 목표 문구, 제품 이름을 붙인 스타일 라벨, 제품 화면·네이티브의 전면 히어로 기본, 웹 마케팅·랜딩 문구 작성 기준은 가져오지 않음) | `openai/skills`의 `skills/.curated/frontend-skill`(커밋 `82d2c5b44ac234ec0f204f647562a4349d90ef43`, 2026-03-20. 상류에서는 2026-04-23 삭제) | Apache-2.0(`LICENSE.txt`) |
+
+## 시스템별 참고 자료(`references/systems/`)
+
+기본 DS나 선택한 기반 DS의 값으로 쓰는 영문 자료다(2026-12-22 수집). EN 정본 `skills/ux-mode/references/systems/`에만 있고 KO 문서 폴더에는 없다. KO 본문의 `references/systems/` 경로는 EN 반영 뒤의 스킬 폴더 기준이다. 소유자와 이용 조건은 패키지 루트 `NOTICE.md`에 있다. 값마다 출처 ID가 붙어 있고, 확인에 쓴 근거 발췌는 이 패키지에 포함하지 않았다.
+
+| 시스템 | 출처 | 판본 | 처리 |
+|---|---|---|---|
+| `hig/` | Apple Human Interface Guidelines | 웹판(전체 판본 번호 없음). 페이지별 변경 기록 날짜를 README 출처 표에 적음 | rewrite |
+| `material/` | Material Design 3(m3.material.io), androidx Compose Material3, Material Color Utilities | m3 콘텐츠 export 2026-12-17, androidx `bbdbff0e`(2026-12-21), MCU `e7dd2e6b` | rewrite |
+| `shadcn/` | shadcn/ui 문서와 `shadcn-ui/ui` 저장소, Base UI | `b37b8de8`(2026-12-18), `@base-ui/react` 1.6.0 | rewrite. `docs/`는 copy(MIT) |
+
+- 갱신 시점: 라이브러리 판본이 바뀔 때, 마지막 확인에서 1년이 지났을 때, 패키지를 새로 배포하기 전.
+- SEED와 Montage는 아직 넣지 않았다.
+
+## 확인하지 못한 것
+
+- 「UX 위계 검토」(`muse-ux-skill.md`)는 파일에 출처와 이용 조건 표시가 없다. 문장은 옮기지 않고 뜻만 다시 썼다.
+- m3.material.io 콘텐츠의 이용 조건은 확인하지 못했다.
+- Doherty 응답 시간 원저를 열지 못했다. 본문은 400ms를 기준으로 쓰지 않는다고만 한다.
+- SwiftUI 화면을 디버그 빌드에만 넣는 방법은 공식 문서에서 해당 절을 찾지 못했다.
+- Apple Design Resources의 내려받기·재배포 조건은 파일을 받지 않아 보지 못했다.
+- Expo 네이티브 번들에 가드된 화면이 남는지는 문서에서 추론했고 빌드로 확인하지 않았다.
+- 네이티브 폼 오류를 직접 요구하는 Apple·Android 지침은 열어 본 문서에서 찾지 못했다.
+- 한글 맞춤법은 현행 고시 제2017-12호와 해설의 제41~43항만 대조했다.
+- 외부 자료의 실제 앱 동작, 견본 품질, 저자가 잰 수치는 확인하지 않았다.

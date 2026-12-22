@@ -1,0 +1,55 @@
+# sketch
+
+**Turns the skeleton `decide` set in words into a black-and-white wireframe (lo-fi prototype), settling placement on the screen, relative size, and visual hierarchy and showing the skeleton's entries and exits as flow arrows. It owns the "Lo-fi sketch" field of the screen definition. `decide` owns what the skeleton contains, and `realize` owns realizing the hi-fi screen in the shipping stack.**
+
+## Minimum inputs
+
+- The target screen's plan part (skeleton, state candidates, data connections); for a direct request with no plan part, the purpose and task of the screen as written in the request
+- The target screen's shipping surface
+
+## Targets
+
+When G1 is in the definition, the targets are the screens `decide` set as new or skeleton change. Skip condensed and reverse-documented screens, whose skeleton stays. If there are no targets, set the completion conditions to `N/A` with the reason and do only step 6. For a direct request, the targets are the requested screens.
+
+## What lo-fi contains
+
+| Include | Leave out |
+|---|---|
+| Section blocks with their placement and relative size | Any color other than grays, one solid accent color, and the annotation color |
+| The skeleton's real labels (titles, actions, field names). For copy the skeleton does not have, use temporary copy of similar length and mark it "temporary." Among those, write titles, actions, and field names by the copy criteria in the "Skeleton" row of `decide` step 3. `skills/ux-copy/SKILL.md` sets the final copy | Typeface choices, real components, DS tokens, lorem |
+| The difference in visual weight between the primary and secondary actions | Real data. Give values only their shape, and only a place for `absent` areas |
+| Flow arrows: they start at the element that triggers the action and carry a verb label. The main path is a solid line and alternative paths are dotted. Draw a change within the same screen, such as an overlay, as a step of its own. Paths that enter from outside the board, such as app launch or a deep link, start at an "outside" marker | Images. Leave an empty box |
+| Annotations: numbered markers and notes in a color different from the accent, stating decisions and open questions | Progress text such as gate status or awaiting approval |
+| The shipping surface's screen size | State implementation, motion |
+
+## Steps
+
+1. **Questions.** Write the questions the skeleton could not settle in words and only placement can answer (e.g. whether the primary action goes at the top or is pinned at the bottom, whether the list and filters sit side by side). If there are no questions, make one option.
+2. **Build.** Make a single static HTML file in an isolated scratch path. For how to build it, follow only steps 3–5 of `skills/poteto-mode/playbooks/prototype.md` (throwaway build, switching between options, observing the surface). Lo-fi is a set stage, so build it even when there is no decision question. Do not run it in the shipping stack. Place the target screens side by side on one board and connect them with flow arrows. Add links too, so the flow can be followed by clicking. Set placement and hierarchy by the criteria below.
+   - `references/flow-ia.md` "Screen skeleton." For a direct request with no plan part that chooses close and back, an overlay, or a list style, read that section too.
+   - `references/ux-principles.md` "Self-evidence and scanning," "Grouping and emphasis," and "Placement and reach." If there are options or advanced settings, "Cognitive load and choice" too.
+   - `references/craft.md` "Layout, density, and rhythm"
+   - `references/anti-slop.md` "Principles," and the rows of "Pattern judgment" that show up in placement (wrapping in cards, grids, hero composition, metric strips, decoration that looks like a control)
+3. **Compare.** If there are questions, put 2–3 options behind one labeled switch button. Options differ only in how they answer the questions. Judge them by the same criteria as step 2. When there are several options, make the recommended one the adopted one.
+4. **Observe.** Capture each option at each screen size of the shipping surface, and capture the whole flow board too. Do not run the capture matrix or accessibility checks.
+5. **Record.** If drawing shows that the skeleton must change, return to `decide` and fix the plan part first.
+   - **Saving.** Keep one HTML file per board in `sketches/` at the screen definition location, and link the "Lo-fi sketch" field to that screen in the board (`<file>.html#<screen_id>`). Opening the board shows the adopted option first; options that competed to the end stay behind the switch button in the same file, and reasons for rejection go in the decisions section. Do not keep options dropped early. For a direct request, keep only the option the user chose, and if there is no plan part, return the sketch path instead of linking a field.
+   - **Prototype gallery.** All sketches can be found on one screen, `sketches/index.html`. For each screen it shows the name, a small preview of the adopted option, and links to the board and the screen definition (if any). Regenerate it whole each time by reading the boards in `sketches/`; do not edit individual entries by hand.
+   - **Replacement.** When the skeleton changes and a new sketch is adopted, change the link. If that leaves a board no screen points to, delete it if it is in the repository history (after approval when G1 is in the definition); look at past sketches in the history.
+6. **Judgment and approval.** Judge "Done" as `SKILL.md` "Gates and approval" describes. If G1 is in the definition, there is a direction or screen that needs it, and `sketch` finished last among the playbooks G1 bundles, request G1 with the request contents of `decide` step 4 plus the sketches made and their captures, and follow `decide` step 4 for the records after approval. If the user picks a different option at G1, change the adopted option and the prototype gallery.
+
+## Done
+
+The completion conditions are the items below. For a direct request with no plan part, instead of field links and agreement with the skeleton, check that the sketch covers the purpose and task in the request.
+
+- For each target screen, the adopted sketch is linked in the "Lo-fi sketch" field
+- Every adopted sketch opens from the prototype gallery
+- The sketch matches the skeleton: it contains every section, grouping, action, entry, and exit of the skeleton and adds no section or action the skeleton lacks
+- Nothing listed under "Leave out" in "What lo-fi contains" is present, and copy the skeleton does not have is marked "temporary"
+- There is a sketch and a capture for each screen size of the shipping surface
+- The flow board shows every entry and exit of the skeleton as an arrow
+- Shrunk to thumbnail size, the sections and the hierarchy of primary and secondary actions still read, and the starting point of the task can be found from the title, labels, and primary action alone
+- None of the placement slop patterns checked in step 2 is present
+- If options were compared: the questions, how the options differ, and reasons for rejection
+
+**Return:** in addition to the items in `SKILL.md` "Return," the sketch paths, the questions and recommendation, captures per surface, what must change in the skeleton (if anything), and the status of the G1 request.

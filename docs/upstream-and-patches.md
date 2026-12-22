@@ -1,0 +1,215 @@
+# 상류 원본과 로컬 변경 기록
+
+이 패키지가 어느 상류 원본에서 왔고, 그 뒤 어떤 파일을 바꿨는지 적는 기록이다. 상류 파일이 아니라 이 패키지에서 새로 만든 파일이다. 실행 규칙을 담지 않으며 스킬이 실행 중에 읽는 문서가 아니다.
+
+## 고정 원본
+
+| 원본 | 고정 커밋 | 버전 | 패키지 안 위치 | 라이선스 파일 |
+|---|---|---|---|---|
+| [cursor/plugins](https://github.com/cursor/plugins/tree/93b916d4a1e806507e22f4716b352fa91f2b227e/pstack)의 `pstack/` | `93b916d4a1e806507e22f4716b352fa91f2b227e` | 0.15.43 | 패키지 루트(`vendor/` 제외) | `LICENSE` (MIT) |
+| [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model/tree/70406c4d22cc7ea8299637c2c5b44625c48b3f08) | `70406c4d22cc7ea8299637c2c5b44625c48b3f08` | 0.1.1 | `vendor/egm/` | `vendor/egm/LICENSE` (Apache-2.0) |
+| [mattpocock/skills](https://github.com/mattpocock/skills/tree/abeeaf95660ba9e8b7c753eb38f441ca707a8823) | `abeeaf95660ba9e8b7c753eb38f441ca707a8823` | 해당 없음 | 가져온 파일 없음(방법 참고용) | 가져온 파일 없음 |
+| cursor/plugins의 `cursor-team-kit/skills/deslop/` | `93b916d4a1e806507e22f4716b352fa91f2b227e` | cursor-team-kit 1.2.0 | `skills/deslop/` | `skills/deslop/LICENSE` (MIT) |
+
+가져올 때 쓴 압축 원본의 식별값이다.
+
+| 압축 원본 | SHA-256 | 크기 |
+|---|---|---|
+| cursor/plugins 전체 | `d63b346582f75158ba347e6cbd83182f9bcb9febe1a45ea160ce6816b9ac6003` | 8,536,243 bytes |
+| elephant-goldfish-model 전체 | `ffaeb1e58f6ab432a0b17eda00b7cd5274fdf138716717f2ef36bbc54d32e835` | 1,981,040 bytes |
+| mattpocock/skills 전체 | `47ded0aa25b16da4eeae211bf34e9f068365ab2838d4e8639c77edbab7ead697` | 279,921 bytes |
+
+압축 원본은 이 패키지에 넣지 않았다. 지금은 이 패키지 밖의 비공개 작업 기록 폴더에 있다. 그 위치는 구축 기록용이며 이 패키지의 스킬은 그 폴더를 읽지 않는다.
+
+## 가져온 범위
+
+- pstack: 압축 원본의 `pstack/` 아래 파일 551개 전부. 실행 권한이 있는 파일 5개의 권한도 그대로다. 그 저장소의 `pstack/` 밖 파일(저장소 루트 README, 다른 플러그인)은 가져오지 않았다.
+- EGM: 파일 291개 가운데 290개. `.agents/plugins/marketplace.json` 1개는 풀지 않았다. 이 패키지가 놓인 작업 폴더가 `.agents/`·`.claude/` 디렉토리 생성을 금지하기 때문이며, 원문은 압축 원본에 그대로 있다. 2026-12-22에 읽지 않는 275개를 지워 지금은 15개다(「2026-12-22 안 쓰는 파일 정리」).
+- 두 원본 모두 symlink·hardlink가 없다. NOTICE 파일은 두 원본 어디에도 없다.
+
+## 파일별 처분
+
+2026-12-10에 EN을 원형에서 다시 출발해 현재 상태가 원형과 달라진 파일만 적는다. 표의 근거 절 번호는 이 패키지에 포함하지 않은 비공개 작업 기록을 가리키고, KO 정본은 이 패키지 `docs/ko/`의 같은 경로다. 이 표에 없는 상류 파일은 원형 그대로다.
+
+| 처분 | 개수 |
+|---|---|
+| 원문 유지(pstack 상류 파일) | 480 |
+| 본문 patch | 55 |
+| 신규(아래 표) | 47 |
+| 신규: 스킬별 Codex 정책 `agents/openai.yaml`(직접 입력 전용, `allow_implicit_invocation: false` 두 줄). `deslop`의 것은 위 행에 들어 있다 | 57 |
+| 삭제(상류 파일) | 16 |
+
+| 파일 | 처분 | 근거 절 |
+|---|---|---|
+| `.cursor-plugin/plugin.json` | 삭제 | 2026-12-17 상류 매니페스트 삭제 |
+| `NOTICE.md` | 신규 | 2026-12-22 제3자 자료 고지 |
+| `README.md` | 본문 patch | §14 E7·§13 |
+| `agents/poteto-agent.md` | 본문 patch | §10 E4 |
+| `docs/guide/01-setup.md` | 본문 patch | §14 E7·§13 |
+| `docs/guide/02-poteto-mode.md` | 본문 patch | §14 E7·§13 |
+| `docs/guide/03-understand.md` | 본문 patch | 2026-12-17 이름 변경 |
+| `docs/guide/04-design.md` | 본문 patch | §14 E7·§13 |
+| `docs/guide/05-build-and-clean.md` | 본문 patch | §14 E7·§13 |
+| `docs/guide/06-verify-and-ship.md` | 본문 patch | §14 E7·§13 |
+| `docs/guide/07-overnight.md` | 본문 patch | §14 E7·§13 |
+| `docs/guide/08-principles.md` | 본문 patch | §14 E7·§13 |
+| `docs/guide/09-make-it-yours.md` | 본문 patch | §14 E7·§13 |
+| `docs/guide/10-recipes-and-pitfalls.md` | 본문 patch | §14 E7·§13 |
+| `docs/guide/README.md` | 본문 patch | §14 E7·§13 |
+| `docs/harness/model-selection.md` | 신규 | §5 E0a |
+| `docs/harness/user-guide.md` | 신규 | §6 E0b |
+| `integrations/project-contract.md` | 신규 | §6 E0b |
+| `integrations/review/egm.md` | 신규 | §6 E0b |
+| `plugin.json` | 삭제 | 2026-12-17 상류 매니페스트 삭제 |
+| `references/common/decision-layers.md` | 신규 | §5 E0a |
+| `references/common/planning.md` | 신규 | §5 E0a |
+| `references/common/review.md` | 신규 | §5 E0a |
+| `references/common/testing.md` | 신규 | §5 E0a |
+| `skills/architect/SKILL.md` | 본문 patch | §7 E1 |
+| `skills/arena/SKILL.md` | 본문 patch | §7 E1 |
+| `skills/automate-me/SKILL.md` | 본문 patch | §8 E2 |
+| `skills/correct/SKILL.md` | 본문 patch | §16 E8 |
+| `skills/create-formal-verification-skill/SKILL.md` | 본문 patch | 2026-12-17 이름 변경 |
+| `skills/create-verification-skill/SKILL.md` | 본문 patch | §9 E3 |
+| `skills/deslop/LICENSE` | 신규 | §15 |
+| `skills/deslop/SKILL.md` | 신규 | §15 |
+| `skills/deslop/agents/openai.yaml` | 신규 | §15 |
+| `skills/figure-it-out/SKILL.md` | 본문 patch | §9 E3 |
+| `skills/how/SKILL.md` | 본문 patch | §9 E3 |
+| `skills/interrogate/SKILL.md` | 본문 patch | §8 E2 |
+| `skills/maintain-verification-skill/SKILL.md` | 본문 patch | §9 E3 |
+| `skills/no-comments/SKILL.md` | 본문 patch | §9 E3 |
+| `skills/poteto-help/SKILL.md` | 본문 patch | §12 E6·§13 |
+| `skills/poteto-help/references/prompting.md` | 본문 patch | §12 E6·§13 |
+| `skills/poteto-help/references/recipes.md` | 본문 patch | §12 E6·§13 |
+| `skills/poteto-mode/SKILL.md` | 본문 patch | §10 E4 |
+| `skills/poteto-mode/playbooks/authoring-a-skill.md` | 본문 patch | §11 E5·§13 |
+| `skills/poteto-mode/playbooks/autonomous-run.md` | 본문 patch | §11 E5·§13 |
+| `skills/poteto-mode/playbooks/autopilot-full.md` | 본문 patch | §11 E5·§13 |
+| `skills/poteto-mode/playbooks/bug-fix.md` | 본문 patch | §11 E5·§13 |
+| `skills/poteto-mode/playbooks/eval.md` | 본문 patch | §11 E5·§13 |
+| `skills/poteto-mode/playbooks/feature.md` | 본문 patch | §11 E5·§13 |
+| `skills/poteto-mode/playbooks/hillclimb.md` | 본문 patch | §11 E5·§13 |
+| `skills/poteto-mode/playbooks/multi-phase-plan.md` | 본문 patch | §11 E5·§13 |
+| `skills/poteto-mode/playbooks/opening-a-pr.md` | 본문 patch | §11 E5·§13 |
+| `skills/poteto-mode/playbooks/perf-issue.md` | 본문 patch | §11 E5·§13 |
+| `skills/poteto-mode/playbooks/refactoring.md` | 본문 patch | §11 E5·§13 |
+| `skills/poteto-mode/playbooks/requirements.md` | 신규 | §5 E0a |
+| `skills/poteto-mode/playbooks/session-pickup.md` | 본문 patch | §11 E5·§13 |
+| `skills/poteto-mode/playbooks/shipping.md` | 본문 patch | §11 E5·§13 |
+| `skills/poteto-mode/playbooks/visual-parity.md` | 본문 patch | §11 E5·§13 |
+| `skills/poteto-mode/playbooks/worktree-cleanup.md` | 본문 patch | §11 E5·§13 |
+| `skills/poteto-mode/worker.md` | 본문 patch | §10 E4 |
+| `skills/principle-build-the-lever/SKILL.md` | 본문 patch | §7 E1 |
+| `skills/principle-exhaust-the-design-space/SKILL.md` | 본문 patch | §7 E1 |
+| `skills/principle-never-block-on-the-human/SKILL.md` | 본문 patch | §7 E1 |
+| `skills/recall/SKILL.md` | 본문 patch | §8 E2 |
+| `skills/reflect/SKILL.md` | 본문 patch | §9 E3 |
+| `skills/setup-pustack/SKILL.md` | 본문 patch(상류 `skills/setup-pstack/SKILL.md`에서 이름 변경) | §10 E4·2026-12-17 이름 변경 |
+| `skills/show-me-your-work/SKILL.md` | 본문 patch | §8 E2 |
+| `skills/swarm/SKILL.md` | 본문 patch | §8 E2 |
+| `skills/tdd/SKILL.md` | 본문 patch | §8 E2 |
+| `skills/teach/SKILL.md` | 본문 patch | §16 E8 |
+| `skills/technical-writing/SKILL.md` | 본문 patch | §16 E8 |
+| `skills/ux-accessibility/SKILL.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-accessibility/references/a11y.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-copy/SKILL.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-copy/references/copy.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/PROVENANCE.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/SKILL.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/playbooks/decide.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/playbooks/design-system.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/playbooks/flow.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/playbooks/handoff.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/playbooks/realize.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/playbooks/recon.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/playbooks/review.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/playbooks/sketch.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/references/anti-slop.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/references/base-ds.md` | 신규 | 2026-12-22 기본 DS |
+| `skills/ux-mode/references/craft.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/references/direction.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/references/ds-governance.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/references/flow-ia.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/references/states.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/references/surfaces.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/references/systems/`(hig, material, shadcn. 문서 176개와 `shadcn/docs/`의 공식 문서 원문 95개. 원문은 shadcn-ui/ui `b37b8de8`, Base UI v1.6.0, MIT, 수정 없음) | 신규 | 2026-12-22 기본 DS |
+| `skills/ux-mode/references/tokens.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/references/ux-principles.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/templates/contracts.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/templates/ds-decisions.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/templates/registry.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/templates/screen.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/templates/screens-index.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/templates/tokens.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/poteto-mode/playbooks/ui-conformance.md` | 신규 | 2026-12-17 시험 결과(B6) |
+| `templates/planning/epic-detail.md` | 신규 | §6 E0b |
+| `templates/planning/epic-master.md` | 신규 | §6 E0b |
+| `templates/planning/full-cr.md` | 신규 | §6 E0b |
+| `templates/planning/lightweight-cr.md` | 신규 | §6 E0b |
+| `automations/benny/FOR_AGENTS.md` | 삭제 | §13·§14 |
+| `automations/benny/README.md` | 삭제 | §13·§14 |
+| `automations/benny/skills/reproduce-and-fix-issues/SKILL.md` | 삭제 | §13·§14 |
+| `automations/benny/skills/reproduce-and-fix-issues/references/control-adapter.md` | 삭제 | §13·§14 |
+| `automations/benny/skills/reproduce-and-fix-issues/references/feature-map.example.md` | 삭제 | §13·§14 |
+| `automations/benny/skills/reproduce-and-fix-issues/references/verify-existing-fix.md` | 삭제 | §13·§14 |
+| `automations/benny/skills/setup-benny/SKILL.md` | 삭제 | §13·§14 |
+| `automations/benny/skills/triage-issue-reports/SKILL.md` | 삭제 | §13·§14 |
+| `automations/benny/skills/triage-issue-reports/references/routing.example.md` | 삭제 | §13·§14 |
+| `automations/benny/templates/configuration.example.yaml` | 삭제 | §13·§14 |
+| `automations/benny/templates/reproduce-automation-prompt.md` | 삭제 | §13·§14 |
+| `automations/benny/templates/triage-automation-prompt.md` | 삭제 | §13·§14 |
+| `docs/harness/claude-code.md` | 삭제 | §2 확정 사항(EN 삭제 9개) |
+| `skills/make-bot-ui/SKILL.md` | 삭제 | make-bot-ui 삭제 결정(2026-12-10) |
+
+## 확인
+
+2026-11-30에 압축 원본의 파일별 SHA-256과 이 패키지의 파일을 직접 대조했다.
+
+- pstack 551개: 빠진 파일 0, 남는 파일 0(이 기록 파일 제외), 내용이 다른 파일 0, 실행 권한이 다른 파일 0.
+- EGM 290개: 빠진 파일 0(풀지 않은 1개 제외), 남는 파일 0, 내용이 다른 파일 0, 실행 권한이 다른 파일 0.
+- `.agents/`·`.claude/` 디렉토리 0, link 0.
+
+이 확인은 파일이 원본과 같다는 것까지다. 스킬이 호스트에서 로드되거나 동작한다는 확인이 아니며, 상류 스크립트와 시험은 실행하지 않았다.
+
+## 복구
+
+이 패키지는 아직 어느 호스트에도 배포하지 않았다. 원형 상태는 위 압축 원본에서 같은 범위를 다시 풀면 복원된다.
+
+## 2026-12-10 EN 원형 재출발
+
+KO 정본 확정 뒤 EN을 12월 4일 중간 수정본에서 고쳐 가지 않고 원형 EN에서 다시 만들었다. 원형 국문 번역과 확정 KO의 차이에서 원인 변경만 EN에 옮기고, 번역 수정은 EN에 옮기지 않았다. 원형이 없는 파일은 KO 뜻을 원형 문체로 옮겼다. `docs/harness/user-guide.md`는 한국어 정본을 그대로 둔다.
+
+- 같은 날 결정: Cursor를 지원하지 않으므로 EN에서 Cursor 언급을 지운다(상류 출처 표기는 유지). `<a>` 태그를 쓰지 않는다. worktree를 쓰지 않는다. `make-bot-ui` 스킬과 `automations/benny/` 팩을 삭제한다. 호스트별 안내 `docs/harness/{claude-code,codex,hermes,antigravity}.md`와 `docs/harness/details/`, `references/common/requirements.md`를 삭제하고, 스킬 첫머리의 호스트 안내 의무 읽기 문단을 원형대로 뺐다.
+- 이전 기록(2026-12-02~12-09 절과 그때의 파일별 표)은 이 재출발로 대체됐다. 이전 본문은 이 패키지 밖의 비공개 작업 기록에 보관된 사본과 비공개 저장소의 Git 기록에 있다.
+- 확인: 초안 묶음마다 원형 대비 hunk 수를 원인 변경 수와 대조하고 독립 검수(E0a~E8, 필수 결함 0)를 받았다. 정본 반영 뒤 새 정적 검사(링크·앵커·인용 절 이름, 패키지 경로, frontmatter `name`·`description`, 직접 호출 표시와 `agents/openai.yaml` 짝, 삭제 파일 참조, 옛 패키지 루트 자리표시자 토큰, 호스트 안내 의무 읽기, Cursor 표기, `<a>` 태그)를 0건으로 맞췄다. 설치·배포·호스트 실행은 하지 않았다.
+
+## 2026-12-10 deslop 포함
+
+`cursor-team-kit`의 `deslop` 스킬(22줄)을 `skills/deslop/`으로 들여왔다. 원형 pstack이 `/deslop`을 커밋 전 단계로 부르지만 번들하지 않아, 지원 호스트에서 이 단계가 비어 있었다. 원문에서 바꾼 것은 `disable-model-invocation: true` 추가(직접 호출 전용 스킬 규칙)와 「main」 → 「base branch」 두 곳이다. MIT 고지는 `skills/deslop/LICENSE`에 원문 그대로 둔다. Codex 정책 파일 `skills/deslop/agents/openai.yaml`을 더했다. 참조처 복원 목록과 결정(§18·§15)은 이 패키지에 포함하지 않은 비공개 작업 기록에 있다.
+
+## 2026-12-14 UX 세 스킬 추가
+
+`ux-mode`, `ux-copy`, `ux-accessibility`를 새로 더했다. 상류 원본이 없어 확정한 KO 정본(`docs/ko/skills/`의 같은 경로)의 뜻을 EN으로 옮겼다. 파일은 31개다(문서 29, 직접 호출 전용 두 스킬의 `agents/openai.yaml` 2). `ux-mode`는 스스로 시작할 수 있는 진입이라 정책 파일이 없다. 외부 출처와 이용 조건은 `skills/ux-mode/PROVENANCE.md`에 있다. 한국어 문구 예시는 EN에도 한국어로 둔다.
+
+- 함께 고친 기존 파일: `README.md`, `docs/harness/user-guide.md`, `integrations/project-contract.md`, `references/common/decision-layers.md`, `references/common/planning.md`, `skills/poteto-help/SKILL.md`, `skills/poteto-mode/SKILL.md`, `skills/poteto-mode/playbooks/feature.md`, `skills/poteto-mode/playbooks/requirements.md`, `skills/setup-pstack/SKILL.md`. 모두 위 표에 이미 있는 파일이라 처분은 그대로다.
+- 정책 파일은 모두 58개다(상류 스킬 55, `deslop`, `ux-copy`, `ux-accessibility`).
+
+## 2026-12-17 이름 변경
+
+패키지 이름을 pstack에서 pustack으로 바꿨다(두 진입 poteto-mode·ux-mode). 패키지 폴더 이름 `pstack` → `pustack`, 스킬 `setup-pstack` → `setup-pustack`(EN·KO), AGENTS 제목 `pstack execution link` → `pustack execution link`, 역할 값 파일 `pstack-models.md` → `pustack-models.md`. 원본을 가리키는 표현, statechart 시험 자료, 이 문서의 상류 기록과 이전 절은 옛 이름 그대로다. 이 변경으로 원문 유지였던 `docs/guide/03-understand.md`, `skills/create-formal-verification-skill/SKILL.md`가 본문 patch가 됐다.
+
+## 2026-12-17 상류 매니페스트 삭제
+
+`.cursor-plugin/plugin.json`과 `plugin.json`을 지웠다. 이 패키지는 플러그인으로 설치하지 않아 쓰이지 않는데, Codex가 패키지 루트의 `.cursor-plugin/plugin.json` 이름(`pstack`)을 스킬 이름 앞에 붙여 `pstack:poteto-mode`처럼 보였다(설치본에서 옮겨 시험해 확인). 지운 뒤에는 다른 호스트처럼 원래 이름이다. 상류 원본은 위 「고정 원본」의 pin에서 다시 얻을 수 있다.
+
+## 2026-12-20 위임 규칙 3개 추가
+
+`skills/poteto-mode/worker.md`에 막혔을 때 멈추고 보고하기와 커밋되지 않은 변경 보호를, `skills/poteto-mode/playbooks/feature.md` 4단계에 본받을 선례를 더했다(EN·KO). 둘 다 위 표에 이미 본문 patch로 있어 처분은 그대로다. `steipete/agent-scripts`(AGENTS.MD, codex-first)와 `openclaw/agent-skills`(autoreview)의 뜻을 골라 다시 썼다. 둘 다 MIT이고 2026-12-19에 확인했다.
+
+## 2026-12-22 안 쓰는 파일 정리
+
+- EGM: `integrations/review/egm.md`가 읽는 14개(검토자 역할 8, 기준 5, `skills/egm-lite/SKILL.md`)와 `LICENSE`만 남기고 275개(웹사이트, 시험, 자체 문서, 다른 스킬, 호스트별 설정 등)를 지웠다. 남긴 파일은 원문 그대로다. `egm-lite`가 가리키는 `docs/codex.md`와 `docs/claude.md`도 지웠지만, 이 패키지는 그 파일에서 질문만 쓰므로 열지 않는다. 지운 파일은 「고정 원본」의 커밋에서 다시 받을 수 있다.
+- KO 구축 기록 5개를 지웠다: `docs/ko/README.md`, `docs/ko/docs/harness/model-selection-legacy.md`, `docs/ko/integrations/project-contract-legacy.md`, `docs/ko/skills/host-adapter-line.md`, `docs/ko/skills/agents-openai-yaml.md`. 내용은 비공개 저장소의 Git 기록에 있다.
+- 비게 된 자리에 국문 README를 옮겼다(`docs/ko/package-README.md` → `docs/ko/README.md`).
+- KO `review`·`planning`·`testing`·`model-selection`의 검토용 머리말을 지웠다. 본문은 그대로다.
