@@ -56,7 +56,7 @@
 
 ## 커밋 전에 정리한다
 
-[Opening a PR 플레이북](../../skills/poteto-mode/playbooks/opening-a-pr.md)은 각 커밋 전에 diff에 [`/deslop`](../../skills/deslop/SKILL.md)을 실행하고, poteto-mode는 PR 설명과 커밋 본문에 [`/unslop`](../../skills/unslop/SKILL.md)을 적용한다.
+[Opening a PR 플레이북](../../skills/poteto-mode/playbooks/opening-a-pr.md)은 각 커밋 전에 diff에서 이미 정리한 줄을 빼고 [`/deslop`](../../skills/deslop/SKILL.md)을 실행하고, poteto-mode는 PR 설명과 커밋 본문에 [`/unslop`](../../skills/unslop/SKILL.md)을 적용한다.
 
 산문에는 `/unslop`이 대상과 추가 규칙을 받는다:
 
@@ -74,7 +74,7 @@
 /no-comments the diff
 ```
 
-[`/no-comments`](../../skills/no-comments/SKILL.md)는 읽기 전용 리뷰어 [Comment Sicko](../../agents/comment-sicko.md)를 투입한다. 짧은 유지 목록: 라이선스 헤더, 공개 API의 문서 주석, 코드로 설명할 수 없는 것을 설명하는 링크, 모양을 바꿀 수 없는 외부 의존성이 강제하는 동작. 나머지는 전부 제거한다. 자기 코드의 놀라움에는 그런 관용이 없다. 주석은 리팩터링 신호로 돌아오고, `/no-comments`는 받아들인 신호를 근본 원인에서 수정한다. 주석이 제약을 주장하면 `"do not remove"`, 스킬은 그 주장을 타입, 테스트, 린트로 인코딩하겠다고 제안한다. 어느 쪽이든 주석은 제거된다.
+[`/no-comments`](../../skills/no-comments/SKILL.md)는 읽기 전용 리뷰어 [Comment Sicko](../../agents/comment-sicko.md)를 투입한다. 짧은 유지 목록: 라이선스 헤더, 공개 API의 문서 주석, 코드로 설명할 수 없는 것을 설명하는 링크, 모양을 바꿀 수 없는 외부 의존성이 강제하는 동작. 나머지는 전부 제거한다. 자기 코드의 놀라움에는 그런 관용이 없다. 주석은 리팩터링 신호로 돌아오고, `/no-comments`는 받아들인 신호를 근본 원인에서 수정한다. 주석이 제약을 주장하면 `"do not remove"`, 스킬은 그 주장을 타입, 테스트, 린트로 인코딩하겠다고 제안한다. 어느 쪽이든 주석은 제거된다. 프로젝트 AGENTS가 보호하는 주석은 예외로 남기고, 보호 대상인지 확실하지 않은 주석도 남기고 보고한다.
 
 역할 분담을 똑바로 알아둔다. `/deslop`은 코드에서 slop을 치우고, `/unslop`은 산문에서 치우고, `/no-comments`는 주석을 그것을 쓰지 않은 리뷰어에게 넘긴다.
 

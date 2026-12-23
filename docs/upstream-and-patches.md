@@ -33,8 +33,8 @@
 
 | 처분 | 개수 |
 |---|---|
-| 원문 유지(pstack 상류 파일) | 480 |
-| 본문 patch | 55 |
+| 원문 유지(pstack 상류 파일) | 479 |
+| 본문 patch | 56 |
 | 신규(아래 표) | 47 |
 | 신규: 스킬별 Codex 정책 `agents/openai.yaml`(직접 입력 전용, `allow_implicit_invocation: false` 두 줄). `deslop`의 것은 위 행에 들어 있다 | 57 |
 | 삭제(상류 파일) | 16 |
@@ -44,6 +44,7 @@
 | `.cursor-plugin/plugin.json` | 삭제 | 2026-12-17 상류 매니페스트 삭제 |
 | `NOTICE.md` | 신규 | 2026-12-22 제3자 자료 고지 |
 | `README.md` | 본문 patch | §14 E7·§13 |
+| `agents/comment-sicko.md` | 본문 patch | 2026-12-23 스킬 운영 수정 |
 | `agents/poteto-agent.md` | 본문 patch | §10 E4 |
 | `docs/guide/01-setup.md` | 본문 patch | §14 E7·§13 |
 | `docs/guide/02-poteto-mode.md` | 본문 patch | §14 E7·§13 |
@@ -213,3 +214,13 @@ KO 정본 확정 뒤 EN을 12월 4일 중간 수정본에서 고쳐 가지 않�
 - KO 구축 기록 5개를 지웠다: `docs/ko/README.md`, `docs/ko/docs/harness/model-selection-legacy.md`, `docs/ko/integrations/project-contract-legacy.md`, `docs/ko/skills/host-adapter-line.md`, `docs/ko/skills/agents-openai-yaml.md`. 내용은 비공개 저장소의 Git 기록에 있다.
 - 비게 된 자리에 국문 README를 옮겼다(`docs/ko/package-README.md` → `docs/ko/README.md`).
 - KO `review`·`planning`·`testing`·`model-selection`의 검토용 머리말을 지웠다. 본문은 그대로다.
+
+## 2026-12-23 스킬 운영 수정
+
+실제 작업에서 `poteto-mode`가 불리지 않고 정리 단계가 빠진 일을 줄이려고 고쳤다(EN·KO).
+
+- 설명문: `poteto-mode`, `ux-mode`, `tdd`의 시작 조건을 고쳤다.
+- `skills/poteto-mode/SKILL.md`: 플레이북 열기와 화면 작업 항목을 더하고, 정리·에이전트 시작·독립 검수 항목을 고쳤다. `playbooks/opening-a-pr.md`와 `playbooks/autopilot-full.md`의 정리 단계는 이 규칙을 가리킨다.
+- `skills/ux-mode/SKILL.md`와 `playbooks/realize.md`: 정리 규칙을 가리키는 문장을 맞췄다.
+- `skills/deslop`, `skills/no-comments`, `agents/comment-sicko.md`: 바뀐 줄을 먼저 다루고, 프로젝트 AGENTS가 보호하는 주석은 남긴다. `agents/comment-sicko.md`는 이번에 처음 고쳐 본문 patch가 됐다.
+- `docs/guide/05-build-and-clean.md`: 위 정리 규칙과 주석 예외에 맞췄다.

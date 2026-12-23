@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Remove AI code slop
 
-Check the diff against the base branch and remove AI-generated slop introduced in the branch.
+Use the caller's changed lines first. Otherwise check the diff against the base branch. Remove AI-generated slop introduced in that change.
 
 ## Focus Areas
 
@@ -18,6 +18,7 @@ Check the diff against the base branch and remove AI-generated slop introduced i
 
 ## Guardrails
 
+- Comments protected by the project's AGENTS are exceptions. This rule overrides every rule in this file that deletes a comment or refuses to restore one. If unsure whether one is protected, keep it and report it.
 - Keep behavior unchanged unless fixing a clear bug.
 - Prefer minimal, focused edits over broad rewrites.
 - Keep the final summary concise (1-3 sentences).
