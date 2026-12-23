@@ -119,6 +119,9 @@
 | review 「문제 찾기」 | Apple Design principles | <https://developer.apple.com/design/human-interface-guidelines/design-principles> | 2026-06-08 | Apple | rewrite |
 | review 「문제 찾기」 | GOV.UK Design Principles #3·#9 | <https://www.gov.uk/guidance/government-design-principles> | 확인 안 함 | OGL v3.0 | rewrite |
 | states.md 처리와 피드백 | GOV.UK Button 「Disabled buttons」 | <https://design-system.service.gov.uk/components/button/> | 갱신일 표시 없음 | OGL v3.0 | rewrite |
+| chat.md 묶음과 구별, 전송과 스크롤(사람과 시간 간격으로 묶기, 묶음에서도 보내는 중·실패 표시를 남기기) | Stream Chat React MessageList, React Native Message list UI | <https://getstream.io/chat/docs/sdk/react/components/core-components/message-list/> , <https://getstream.io/chat/docs/sdk/react-native/ui/components/message-list-ui/> | v14, v10. 2026-12-24 조회 | 확인 안 함 | rewrite |
+| chat.md 시각과 읽음(메시지마다 표시하는 관행, 단체방에서는 모두 읽어야 읽음) | WhatsApp 도움말 「How to check read receipts」 | <https://faq.whatsapp.com/665923838265756/> | 갱신일 확인 안 함. 2026-12-24 조회 | 확인 안 함 | rewrite |
+| chat.md 전송과 스크롤(실패한 메시지에서 다시 보내기) | Apple 지원 「If you can't send or receive messages on your iPhone or iPad」 | <https://support.apple.com/en-us/118433> | 갱신일 확인 안 함. 2026-12-24 조회 | Apple | rewrite |
 
 ## 표면, 토큰, DS 운영
 
@@ -200,6 +203,8 @@
 | states.md 「상태 후보」 | 세션을 확인하기 전에 로그인 화면을 보이지 않기(2026-12-20 조회, 커밋 `7682d2c38224e35366029dfac57e22d64d17f9f8`, `skills/appllama-app-design-skill`) | `Appllama/appllama-skills` | MIT |
 | states.md 「상태 후보」 | 권한을 맥락에서 묻기(2026-12-20 조회, 커밋 `eb3fb3a0dccdd957c53a48a28c258cd9163d942b`, `SKILL.md`. 로그인을 늦추라는 규칙은 제품 결정으로 둠) | `dickwu/apple-design-skill` | 지침 MIT. Apple 원문은 대상이 아님 |
 | direction.md 「thesis」, craft.md 「이미지·아이콘·데이터」·「웹 랜딩·브랜드 페이지」, anti-slop.md 「패턴 판정」의 전면 카드화 예와 새 행 4개, `review` 「여섯 축」의 조형과 Slop 질문, `handoff` 절차 4의 화면 에셋, copy.md 「제품 화면 문구」 | 웹 랜딩의 섹션별 할 일·첫 화면 위계·히어로와 첫 화면 높이·이미지 선택·랜딩 모션 점검·대표 이미지 인계 항목, Slop 실패 패턴, 제품 화면의 실무 문구, 리뷰 질문(2026-12-22 조회. 서체·색 개수, 모션 개수·라이브러리, 카드 없는 배치 기본, 「award-level」 같은 목표 문구, 제품 이름을 붙인 스타일 라벨, 제품 화면·네이티브의 전면 히어로 기본, 웹 마케팅·랜딩 문구 작성 기준은 가져오지 않음) | `openai/skills`의 `skills/.curated/frontend-skill`(커밋 `82d2c5b44ac234ec0f204f647562a4349d90ef43`, 2026-03-20. 상류에서는 2026-04-23 삭제) | Apache-2.0(`LICENSE.txt`) |
+| chat.md | 보낸 사람별 묶음, 말풍선 색, 시각과 읽음을 줄이는 방식, 실패한 메시지 보존(2026-12-24 확인. 문구와 그림은 쓰지 않았고, 강조색·시각·읽음의 규칙은 조건을 두어 바꿈) | 사용자가 준 이미지 5장 | 원출처와 라이선스 미확인 |
+| chat.md 「전송과 스크롤」 | 맨 아래를 볼 때만 따라가기, 지난 대화를 불러올 때 위치 지키기(2026-12-22 조회, 커밋 `b37b8de8`, `references/systems/shadcn/components/message-scroller.md`의 S70) | `shadcn-ui/ui` | MIT |
 
 ## 시스템별 참고 자료(`references/systems/`)
 
@@ -225,3 +230,4 @@
 - 네이티브 폼 오류를 직접 요구하는 Apple·Android 지침은 열어 본 문서에서 찾지 못했다.
 - 한글 맞춤법은 현행 고시 제2017-12호와 해설의 제41~43항만 대조했다.
 - 외부 자료의 실제 앱 동작, 견본 품질, 저자가 잰 수치는 확인하지 않았다.
+- chat.md의 바탕이 된 이미지 5장은 원출처와 이용 조건을 모른다. 문구와 그림은 옮기지 않고 뜻만 다시 썼다. 입력창 높이와 조합 중 Enter는 외부 출처 없이 검수에서 더한 기준이다.

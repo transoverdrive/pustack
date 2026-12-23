@@ -35,7 +35,7 @@
 |---|---|
 | 원문 유지(pstack 상류 파일) | 479 |
 | 본문 patch | 56 |
-| 신규(아래 표) | 54 |
+| 신규(아래 표) | 55 |
 | 신규: 스킬별 Codex 정책 `agents/openai.yaml`(직접 입력 전용, `allow_implicit_invocation: false` 두 줄). `deslop`의 것은 위 행에 들어 있다 | 57 |
 | 삭제(상류 파일) | 16 |
 
@@ -132,6 +132,7 @@
 | `skills/ux-mode/playbooks/sketch.md` | 신규 | 2026-12-14 UX 세 스킬 |
 | `skills/ux-mode/references/anti-slop.md` | 신규 | 2026-12-14 UX 세 스킬 |
 | `skills/ux-mode/references/base-ds.md` | 신규 | 2026-12-22 기본 DS |
+| `skills/ux-mode/references/chat.md` | 신규 | 2026-12-24 채팅 화면 기준 |
 | `skills/ux-mode/references/craft.md` | 신규 | 2026-12-14 UX 세 스킬 |
 | `skills/ux-mode/references/direction.md` | 신규 | 2026-12-14 UX 세 스킬 |
 | `skills/ux-mode/references/ds-governance.md` | 신규 | 2026-12-14 UX 세 스킬 |
@@ -236,3 +237,10 @@ KO 정본 확정 뒤 EN을 12월 4일 중간 수정본에서 고쳐 가지 않�
 
 - 새 파일: `skills/poteto-mode/playbooks/wbs.md`, `templates/planning/wbs.md`, `skills/poteto-mode/scripts/wbs/`의 `wbs.py`(검사, 일정 계산, HTML 생성), `template.html`, `wbs_test.py`. 스크립트는 Python 3.9 이상의 표준 라이브러리만 쓰고 EN과 KO가 함께 쓴다.
 - 연결한 곳: `skills/poteto-mode/SKILL.md`, `playbooks/requirements.md`, `playbooks/multi-phase-plan.md`, `references/common/planning.md`, `skills/poteto-help/SKILL.md`, `README.md`, 안내서 2·4쪽, `docs/harness/user-guide.md`. 모두 위 표에 이미 있어 처분은 그대로다.
+
+## 2026-12-24 채팅 화면 기준 추가
+
+사람끼리 주고받는 채팅 화면의 묶음, 시각과 읽음, 전송과 스크롤 기준을 `ux-mode`에 더했다(EN·KO). 상류에서 가져온 것은 없다.
+
+- 새 파일: `skills/ux-mode/references/chat.md`. 채팅 화면을 계획하거나 만들거나 검토할 때만 읽는다.
+- 연결한 곳: `skills/ux-mode/playbooks/`의 `decide.md`, `sketch.md`, `realize.md`, `review.md`. 출처는 `skills/ux-mode/PROVENANCE.md`에 있다. 모두 위 표에 이미 있어 처분은 그대로다.

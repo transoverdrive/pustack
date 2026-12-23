@@ -30,6 +30,7 @@ When G1 is in the definition, the targets are the screens `decide` set as new or
    - `references/ux-principles.md` "Self-evidence and scanning," "Grouping and emphasis," and "Placement and reach." If there are options or advanced settings, "Cognitive load and choice" too.
    - `references/craft.md` "Layout, density, and rhythm"
    - `references/anti-slop.md` "Principles," and the rows of "Pattern judgment" that show up in placement (wrapping in cards, grids, hero composition, metric strips, decoration that looks like a control)
+   - For a chat screen between people, `references/chat.md` "Grouping and telling senders apart" (except color and reading aloud)
 3. **Compare.** If there are questions, put 2–3 options behind one labeled switch button. Options differ only in how they answer the questions. Judge them by the same criteria as step 2. When there are several options, make the recommended one the adopted one.
 4. **Observe.** Capture each option at each screen size of the shipping surface, and capture the whole flow board too. Do not run the capture matrix or accessibility checks.
 5. **Record.** If drawing shows that the skeleton must change, return to `decide` and fix the plan part first.

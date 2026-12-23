@@ -119,6 +119,9 @@ External sources of the three skills `ux-mode`, `ux-copy`, and `ux-accessibility
 | review "Finding problems" | Apple Design principles | <https://developer.apple.com/design/human-interface-guidelines/design-principles> | 2026-06-08 | Apple | rewrite |
 | review "Finding problems" | GOV.UK Design Principles #3, #9 | <https://www.gov.uk/guidance/government-design-principles> | Not checked | OGL v3.0 | rewrite |
 | states.md processing and feedback | GOV.UK Button "Disabled buttons" | <https://design-system.service.gov.uk/components/button/> | Update date not shown | OGL v3.0 | rewrite |
+| chat.md grouping, sending (grouping by person and time gap, keeping the sending and failed marks within a group) | Stream Chat React MessageList, React Native Message list UI | <https://getstream.io/chat/docs/sdk/react/components/core-components/message-list/> , <https://getstream.io/chat/docs/sdk/react-native/ui/components/message-list-ui/> | v14, v10. Consulted 2026-12-24 | Not checked | rewrite |
+| chat.md time and read receipts (the convention of marking every message; in a group, read means everyone has read it) | WhatsApp Help "How to check read receipts" | <https://faq.whatsapp.com/665923838265756/> | Update date not checked. Consulted 2026-12-24 | Not checked | rewrite |
+| chat.md sending (resending from the failed message) | Apple Support "If you can't send or receive messages on your iPhone or iPad" | <https://support.apple.com/en-us/118433> | Update date not checked. Consulted 2026-12-24 | Apple | rewrite |
 
 ## Surfaces, tokens, and DS operation
 
@@ -200,6 +203,8 @@ The sentences were newly written (`rewrite`). This section was consulted on 2026
 | states.md "State candidates" | Not showing the sign-in screen before the session is checked (consulted 2026-12-20, commit `7682d2c38224e35366029dfac57e22d64d17f9f8`, `skills/appllama-app-design-skill`) | `Appllama/appllama-skills` | MIT |
 | states.md "State candidates" | Asking for permissions in context (consulted 2026-12-20, commit `eb3fb3a0dccdd957c53a48a28c258cd9163d942b`, `SKILL.md`. The rule to delay sign-in was left as a product decision) | `dickwu/apple-design-skill` | Guidance is MIT. Apple's original text is not covered |
 | direction.md "Thesis," craft.md "Images, icons, and data" and "Web landing and brand pages," the "Wrapping everything in cards" examples and 4 new rows in anti-slop.md "Pattern judgment," the "Form and slop" questions in `review` "Six axes," screen assets in `handoff` step 4, copy.md "Product screen copy" | Per-section job on web landing pages, first-viewport hierarchy, hero and first-viewport height, image selection, landing motion checks, primary image handoff items, slop failure patterns, practical product screen copy, review questions (consulted 2026-12-22. Typeface and color counts, motion counts and libraries, cardless layout as default, goal wording such as "award-level," style labels named after products, full-bleed heroes as default for product screens and native, and criteria for writing web marketing and landing copy were not taken) | `openai/skills`, `skills/.curated/frontend-skill` (commit `82d2c5b44ac234ec0f204f647562a4349d90ef43`, 2026-03-20; removed upstream 2026-04-23) | Apache-2.0 (`LICENSE.txt`) |
+| chat.md | Grouping by sender, bubble color, ways to reduce times and read receipts, keeping failed messages (checked 2026-12-24. No wording or pictures were used, and the rules on accent color, time, and read receipts were changed by adding conditions) | 5 images provided by the user | Original source and license not confirmed |
+| chat.md "Sending and scrolling" | Following only while at the bottom, keeping the position when earlier messages load (consulted 2026-12-22, commit `b37b8de8`, S70 in `references/systems/shadcn/components/message-scroller.md`) | `shadcn-ui/ui` | MIT |
 
 ## Reference materials by system (`references/systems/`)
 
@@ -225,3 +230,4 @@ English materials used as values for the default DS or a chosen base DS (collect
 - No Apple or Android guidance that directly requires native form errors was found in the documents opened.
 - For 한글 맞춤법, only articles 41–43 of the current Notice 2017-12 and its commentary were compared.
 - The actual app behavior, specimen quality, and authors' measurements in the external material were not checked.
+- The original source and terms of use of the 5 images behind chat.md are not known. No wording or pictures were copied; only the ideas were reworded. The input box height and Enter during composition are criteria added in review, with no external source.

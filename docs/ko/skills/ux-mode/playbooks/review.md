@@ -39,6 +39,7 @@
 | 정보 묶음, 선택지, 컨트롤, 플랫폼 관행 | `references/ux-principles.md`의 해당 절 |
 | 골격, 내비, 오버레이, 목록, 복귀 | `references/flow-ia.md`의 해당 절 |
 | 상태, 피드백, 입력, 되돌리기 어려운 행동 | `references/states.md`의 해당 절 |
+| 사람끼리 주고받는 채팅 | `references/chat.md` |
 | 가격, 동의, 가입과 해지, 거절, 권한, 손실 경고 | `references/anti-slop.md` 「기만적 패턴 검토」 |
 | 문구 | `skills/ux-copy/references/copy.md` 「적용 범위와 제품 입력」과 해당 절 |
 | 렌더된 화면 | `references/surfaces.md` 「넘침·잘림·겹침」, 시트·스크롤·키보드가 함께 움직이면 「결합 관측」 |
