@@ -28,7 +28,9 @@ Do not fill positive evidence with only "no slop" or "nothing broken." Compare t
 ## Repetition and finish
 
 - Check that the same role uses the same visual grammar and that different importance differs as much as needed, and that baselines, alignment, edges, and image sets line up at actual size.
-- Fine: uniform items in comparison and repetitive work. Do not require the variety of making every item different.
+- In a custom-built app bar, check that the visible left edge of the back or home icon lines up with the body content margin. Extend the touch area invisibly, and do not let its width read as padding that pushes the icon inward. Tighten the spacing between adjacent icons by their visible shapes too, but keep their touch areas from overlapping. `ux-accessibility` sets the size of the touch area.
+- When a custom-built app bar centers its title, check that the title sits at the center of the full screen width, not of the space left between the buttons on each side, and that it stays in the same place when the buttons change. Shorten a long title before it overlaps the buttons, following `skills/ux-copy/references/copy.md` "Length and character boundaries."
+- Fine: uniform items in comparison and repetitive work, the default layout of a standard OS app bar, a left-aligned title. Do not require the variety of making every item different.
 
 ## Images, icons, and data
 
