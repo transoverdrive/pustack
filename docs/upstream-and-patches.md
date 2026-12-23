@@ -35,7 +35,7 @@
 |---|---|
 | 원문 유지(pstack 상류 파일) | 479 |
 | 본문 patch | 56 |
-| 신규(아래 표) | 47 |
+| 신규(아래 표) | 54 |
 | 신규: 스킬별 Codex 정책 `agents/openai.yaml`(직접 입력 전용, `allow_implicit_invocation: false` 두 줄). `deslop`의 것은 위 행에 들어 있다 | 57 |
 | 삭제(상류 파일) | 16 |
 
@@ -100,6 +100,10 @@
 | `skills/poteto-mode/playbooks/shipping.md` | 본문 patch | §11 E5·§13 |
 | `skills/poteto-mode/playbooks/visual-parity.md` | 본문 patch | §11 E5·§13 |
 | `skills/poteto-mode/playbooks/worktree-cleanup.md` | 본문 patch | §11 E5·§13 |
+| `skills/poteto-mode/playbooks/wbs.md` | 신규 | 2026-12-23 WBS 추가 |
+| `skills/poteto-mode/scripts/wbs/template.html` | 신규 | 2026-12-23 WBS 추가 |
+| `skills/poteto-mode/scripts/wbs/wbs.py` | 신규 | 2026-12-23 WBS 추가 |
+| `skills/poteto-mode/scripts/wbs/wbs_test.py` | 신규 | 2026-12-23 WBS 추가 |
 | `skills/poteto-mode/worker.md` | 본문 patch | §10 E4 |
 | `skills/principle-build-the-lever/SKILL.md` | 본문 patch | §7 E1 |
 | `skills/principle-exhaust-the-design-space/SKILL.md` | 본문 patch | §7 E1 |
@@ -148,6 +152,7 @@
 | `templates/planning/epic-master.md` | 신규 | §6 E0b |
 | `templates/planning/full-cr.md` | 신규 | §6 E0b |
 | `templates/planning/lightweight-cr.md` | 신규 | §6 E0b |
+| `templates/planning/wbs.md` | 신규 | 2026-12-23 WBS 추가 |
 | `automations/benny/FOR_AGENTS.md` | 삭제 | §13·§14 |
 | `automations/benny/README.md` | 삭제 | §13·§14 |
 | `automations/benny/skills/reproduce-and-fix-issues/SKILL.md` | 삭제 | §13·§14 |
@@ -224,3 +229,10 @@ KO 정본 확정 뒤 EN을 12월 4일 중간 수정본에서 고쳐 가지 않�
 - `skills/ux-mode/SKILL.md`와 `playbooks/realize.md`: 정리 규칙을 가리키는 문장을 맞췄다.
 - `skills/deslop`, `skills/no-comments`, `agents/comment-sicko.md`: 바뀐 줄을 먼저 다루고, 프로젝트 AGENTS가 보호하는 주석은 남긴다. `agents/comment-sicko.md`는 이번에 처음 고쳐 본문 patch가 됐다.
 - `docs/guide/05-build-and-clean.md`: 위 정리 규칙과 주석 예외에 맞췄다.
+
+## 2026-12-23 WBS 추가
+
+여러 Epic을 나란히 진행할 때의 순서, 기간, 날짜를 관리하는 WBS를 `poteto-mode` 플레이북으로 더했다(EN·KO). 상류에서 가져온 것은 없다.
+
+- 새 파일: `skills/poteto-mode/playbooks/wbs.md`, `templates/planning/wbs.md`, `skills/poteto-mode/scripts/wbs/`의 `wbs.py`(검사, 일정 계산, HTML 생성), `template.html`, `wbs_test.py`. 스크립트는 Python 3.9 이상의 표준 라이브러리만 쓰고 EN과 KO가 함께 쓴다.
+- 연결한 곳: `skills/poteto-mode/SKILL.md`, `playbooks/requirements.md`, `playbooks/multi-phase-plan.md`, `references/common/planning.md`, `skills/poteto-help/SKILL.md`, `README.md`, 안내서 2·4쪽, `docs/harness/user-guide.md`. 모두 위 표에 이미 있어 처분은 그대로다.

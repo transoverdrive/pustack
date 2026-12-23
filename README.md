@@ -37,7 +37,7 @@ invoke `/poteto-mode` before you type your task, so the host attaches the skill 
 
 ### just use [`/poteto-mode`](./skills/poteto-mode/SKILL.md)
 
-this skill is the main shortcut. i use it whenever i need the agent to do rigorous engineering work. it comes with twenty-four playbooks:
+this skill is the main shortcut. i use it whenever i need the agent to do rigorous engineering work. it comes with twenty-five playbooks:
 
 ```
 /poteto-mode this pr has a subtle bug where the scroll drifts every 750ms even when idle. repro
@@ -50,7 +50,7 @@ morning.
 ```
 
 <details>
-<summary>the twenty-four playbooks</summary>
+<summary>the twenty-five playbooks</summary>
 
 | playbook | for |
 |---|---|
@@ -76,6 +76,7 @@ morning.
 | [session pickup](./skills/poteto-mode/playbooks/session-pickup.md) | resume or take over a prior agent's in-flight work. |
 | [pause safely](./skills/poteto-mode/playbooks/pause-safely.md) | suspend in-flight work cleanly so it can be resumed later. |
 | [multi-phase plan](./skills/poteto-mode/playbooks/multi-phase-plan.md) | work that spans phases or stacked PRs. |
+| [wbs](./skills/poteto-mode/playbooks/wbs.md) | order, durations, and dates for several epics running in parallel, with an html overview. |
 | [worktree cleanup](./skills/poteto-mode/playbooks/worktree-cleanup.md) | reclaim disk by pruning merged or abandoned worktrees and stale ios simulators, safety-gated. |
 | [opening a pr](./skills/poteto-mode/playbooks/opening-a-pr.md) | open a ready pr from small ordered commits with a conventional commits title and a briefing-style body. |
 
@@ -253,7 +254,7 @@ a few things `poteto-mode` can use but doesn't bundle. it uses them only when th
 
 ## why are there no planning skills?
 
-the host's plan mode works alongside pustack. but personally, i don't believe in planning. the best spec is code. if you do want to make a plan, [`/poteto-mode`](./skills/poteto-mode/SKILL.md) covers it, but it's not a default. setting purpose, scope, and acceptance belongs to the [requirements playbook](./skills/poteto-mode/playbooks/requirements.md), and plan classification and templates belong to [planning](./references/common/planning.md).
+the host's plan mode works alongside pustack. but personally, i don't believe in planning. the best spec is code. if you do want to make a plan, [`/poteto-mode`](./skills/poteto-mode/SKILL.md) covers it, but it's not a default. when several epics run in parallel, the [wbs playbook](./skills/poteto-mode/playbooks/wbs.md) handles their order and dates. setting purpose, scope, and acceptance belongs to the [requirements playbook](./skills/poteto-mode/playbooks/requirements.md), and plan classification and templates belong to [planning](./references/common/planning.md).
 
 ## make it yours
 

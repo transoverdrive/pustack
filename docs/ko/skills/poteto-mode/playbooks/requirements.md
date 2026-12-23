@@ -18,6 +18,7 @@
    |---|---|
    | UX 방향 선택 | `skills/ux-mode/SKILL.md` |
    | 기술 형태 결정 | `skills/architect/SKILL.md` |
+   | 여러 Epic을 나란히 진행할 순서와 날짜 | `skills/poteto-mode/playbooks/wbs.md`. 만들지는 그 플레이북의 「언제 만드는가」로 정한다 |
    | 형태가 정해진 Epic 또는 Full CR의 실행 계획 | `skills/poteto-mode/playbooks/multi-phase-plan.md`. 판정한 계획 깊이도 전달한다 |
    | Lightweight CR 구현 | 해당 구현 playbook. 계획만 요청받았으면 multi-phase-plan의 축약 분기 |
 

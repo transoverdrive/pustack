@@ -122,7 +122,7 @@ pustack에 없는 것:
 
 `/poteto-mode`가 없으면 "babysit this pr" 같은 문구가 같은 일을 하는 호스트 자체 기능을 시작할 수 있다. [`poteto-mode`](../poteto-mode/SKILL.md)의 Playbooks 섹션에 모든 플레이북이 나열되어 있다. [안내서 6쪽](../../docs/guide/06-verify-and-ship.md)은 PR 열기, 돌보기, 반영하기를 다룬다.
 
-pustack에는 계획 스킬이 없다. 호스트의 계획 모드가 함께 동작한다. 목적·범위·수용을 정하는 일은 [Requirements 플레이북](../poteto-mode/playbooks/requirements.md)이 맡는다. 단계나 쌓인 PR들에 걸친 작업은 `/poteto-mode`에 계획을 요청하면 [Multi-phase plan 플레이북](../poteto-mode/playbooks/multi-phase-plan.md)이 실행되며, 계획을 쓰고 구현하지는 않는다. 설계 질문은 Prototype 플레이북이나 `/architect`가 코드로 먼저 매듭짓는다.
+pustack에는 계획 스킬이 없다. 호스트의 계획 모드가 함께 동작한다. 목적·범위·수용을 정하는 일은 [Requirements 플레이북](../poteto-mode/playbooks/requirements.md)이 맡는다. 단계나 쌓인 PR들에 걸친 작업은 `/poteto-mode`에 계획을 요청하면 [Multi-phase plan 플레이북](../poteto-mode/playbooks/multi-phase-plan.md)이 실행되며, 계획을 쓰고 구현하지는 않는다. 여러 Epic을 나란히 진행할 순서와 날짜는 WBS를 요청하면 [WBS 플레이북](../poteto-mode/playbooks/wbs.md)이 맡는다. 설계 질문은 Prototype 플레이북이나 `/architect`가 코드로 먼저 매듭짓는다.
 
 원칙은 `/poteto-mode`가 읽고 답변에 인용하는 한 규칙짜리 스킬이다. 사용자가 직접 호출하는 일은 드물다. "apply prove it works. show me the real output."처럼 이름으로 조종한다. `/principle-<name>`을 입력하면 필요할 때 하나를 불러온다. [안내서 8쪽](../../docs/guide/08-principles.md)에 목록이 있다.
 

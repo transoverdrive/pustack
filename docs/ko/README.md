@@ -37,7 +37,7 @@
 
 ### 그냥 [`/poteto-mode`](./skills/poteto-mode/SKILL.md) 사용하기
 
-이 스킬은 주요 지름길이다. 에이전트가 엄밀한 엔지니어링 작업을 하도록 해야 할 때마다 사용한다. 스물네 개의 플레이북과 함께 제공된다:
+이 스킬은 주요 지름길이다. 에이전트가 엄밀한 엔지니어링 작업을 하도록 해야 할 때마다 사용한다. 스물다섯 개의 플레이북과 함께 제공된다:
 
 ```
 /poteto-mode this pr has a subtle bug where the scroll drifts every 750ms even when idle. repro
@@ -50,7 +50,7 @@ morning.
 ```
 
 <details>
-<summary>스물네 개의 플레이북</summary>
+<summary>스물다섯 개의 플레이북</summary>
 
 | 플레이북 | 용도 |
 |---|---|
@@ -76,6 +76,7 @@ morning.
 | [session pickup](./skills/poteto-mode/playbooks/session-pickup.md) | 이전 에이전트의 진행 중 작업을 재개하거나 인계받는다. |
 | [pause safely](./skills/poteto-mode/playbooks/pause-safely.md) | 나중에 재개할 수 있도록 진행 중 작업을 깔끔하게 중단한다. |
 | [multi-phase plan](./skills/poteto-mode/playbooks/multi-phase-plan.md) | 단계나 스택된 PR에 걸친 작업이다. |
+| [wbs](./skills/poteto-mode/playbooks/wbs.md) | 나란히 진행하는 여러 Epic의 순서, 기간, 날짜를 정하고 한눈에 보는 HTML을 만든다. |
 | [worktree cleanup](./skills/poteto-mode/playbooks/worktree-cleanup.md) | 안전 게이트 하에 병합되거나 버려진 worktree와 오래된 ios 시뮬레이터를 정리하여 디스크를 회수한다. |
 | [opening a PR](./skills/poteto-mode/playbooks/opening-a-pr.md) | 컨벤셔널 커밋 제목과 브리핑 스타일 본문으로 작고 순서 있는 커밋들에서 준비된 PR을 연다. |
 
@@ -253,7 +254,7 @@ pustack은 [Comment Sicko](./agents/comment-sicko.md)도 제공하며, `comment-
 
 ## 계획 스킬은 왜 없는가?
 
-호스트의 계획 모드가 pustack과 함께 동작한다. 하지만 개인적으로는 계획을 믿지 않는다. 최고의 스펙은 코드이다. 계획을 만들고 싶다면 [`/poteto-mode`](./skills/poteto-mode/SKILL.md)가 다루지만, 기본값은 아니다. 목적·범위·수용을 정하는 일은 [Requirements 플레이북](./skills/poteto-mode/playbooks/requirements.md)이, 계획 분류와 양식은 [planning](./references/common/planning.md)이 맡는다.
+호스트의 계획 모드가 pustack과 함께 동작한다. 하지만 개인적으로는 계획을 믿지 않는다. 최고의 스펙은 코드이다. 계획을 만들고 싶다면 [`/poteto-mode`](./skills/poteto-mode/SKILL.md)가 다루지만, 기본값은 아니다. 여러 Epic을 나란히 진행할 때의 순서와 날짜는 [WBS 플레이북](./skills/poteto-mode/playbooks/wbs.md)이 맡는다. 목적·범위·수용을 정하는 일은 [Requirements 플레이북](./skills/poteto-mode/playbooks/requirements.md)이, 계획 분류와 양식은 [planning](./references/common/planning.md)이 맡는다.
 
 ## 너의 것으로 만들기
 

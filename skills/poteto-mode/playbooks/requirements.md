@@ -18,6 +18,7 @@
    |---|---|
    | Choosing UX direction | `skills/ux-mode/SKILL.md` |
    | Deciding technical shape | `skills/architect/SKILL.md` |
+   | The order and dates of several Epics running in parallel | `skills/poteto-mode/playbooks/wbs.md`. Its "When to make one" decides whether to make one |
    | Execution plan for an Epic or Full CR whose shape is settled | `skills/poteto-mode/playbooks/multi-phase-plan.md`. Pass on the planning depth decided |
    | Implementing a Lightweight CR | The relevant implementation playbook. If only a plan was requested, multi-phase-plan's abbreviated branch |
 

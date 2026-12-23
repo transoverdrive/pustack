@@ -1,6 +1,6 @@
 # `/poteto-mode`로 작업을 라우팅한다
 
-`/poteto-mode`는 정문이다. 목표를 주면 스물네 개 플레이북 중 하나에 맞추고, 그 플레이북의 단계를 할 일 목록에 복사한 뒤, 단계에 필요할 때 다른 스킬을 호출한다. 이 페이지에서는 좋은 프롬프트가 어떤 모습인지, 그리고 실제로 얼마나 적게 필요한지를 배운다.
+`/poteto-mode`는 정문이다. 목표를 주면 스물다섯 개 플레이북 중 하나에 맞추고, 그 플레이북의 단계를 할 일 목록에 복사한 뒤, 단계에 필요할 때 다른 스킬을 호출한다. 이 페이지에서는 좋은 프롬프트가 어떤 모습인지, 그리고 실제로 얼마나 적게 필요한지를 배운다.
 
 ![A dispatcher pulls a switch lever to route robots on rail handcars toward lit gates, under a /poteto-mode departure board listing BUG FIX, FEATURE, and INVESTIGATION.](./images/router.jpg)
 
@@ -25,7 +25,7 @@ flowchart TD
     J --> K
 ```
 
-그림은 흔한 경로를 보여준다. 지표를 오르는 플레이북, 목적·범위·수용을 정하는 Requirements, 런타임 증상과 수집된 트레이스 진단, 프로토타입, 시각 동등성, 화면 구현 대조, 스킬 작성과 평가, 자율 실행, PR 열기, PR·스택을 병합 준비까지 돌보기, 검증된 스택 출하, PR 대기열·스택 자동운전, 세션 인계, 안전 일시정지, 다단계 계획, worktree 정리 플레이북도 있다. 전체 목록은 [플레이북 디렉터리](../../skills/poteto-mode/playbooks/)에 있다.
+그림은 흔한 경로를 보여준다. 지표를 오르는 플레이북, 목적·범위·수용을 정하는 Requirements, 런타임 증상과 수집된 트레이스 진단, 프로토타입, 시각 동등성, 화면 구현 대조, 스킬 작성과 평가, 자율 실행, PR 열기, PR·스택을 병합 준비까지 돌보기, 검증된 스택 출하, PR 대기열·스택 자동운전, 세션 인계, 안전 일시정지, 다단계 계획, 여러 Epic의 WBS, worktree 정리 플레이북도 있다. 전체 목록은 [플레이북 디렉터리](../../skills/poteto-mode/playbooks/)에 있다.
 
 ## 의식이 아니라 목표를 말한다
 

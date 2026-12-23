@@ -27,6 +27,8 @@ For an Epic/CR that contains results owned by `ux-mode`, ux-mode defines the pla
 
 The requirements part and the technical part do not overwrite each other. Planning does not re-judge requirements or classification. Return to requirements only the parts where requirements, management unit, or planning depth must change.
 
+A WBS holds only the durations, prerequisites, and dates across Epics, and is not a second canonical source for an Epic's requirements or completion criteria. "Registering as Issues" in `skills/poteto-mode/playbooks/wbs.md` sets which source holds what.
+
 ## Default templates
 
 The project documents or Issue forms that AGENTS links decide actual field names, placement, and wording.
@@ -37,8 +39,9 @@ The project documents or Issue forms that AGENTS links decide actual field names
 | `templates/planning/epic-detail.md` | A Full plan under an Epic, or an explicitly requested detailed plan |
 | `templates/planning/full-cr.md` | Full CR |
 | `templates/planning/lightweight-cr.md` | Lightweight CR. No separate master or detail document is required |
+| `templates/planning/wbs.md` | The order and dates of several Epics. Make one only when `skills/poteto-mode/playbooks/wbs.md` calls for it |
 
-All four templates have "Source living documents" and "Living documents this task updates" fields. In lightweight-cr, fill them only when observable behavior changes. Whether an update is needed is judged by the criteria in "Work management"; when none is needed, write `none` with the reason. Using a default template does not reduce project-specific required fields. If the actual form is missing required content or contradicts itself, return first-time setup and incomplete scope to `setup-pustack`'s "Project setup preparation." For scope where setup is complete, update AGENTS and the document that owns that setting within approved scope; without authority, return the proposed update and resumption conditions. Do not work around it by creating another canonical source.
+All four templates other than the WBS have "Source living documents" and "Living documents this task updates" fields. In lightweight-cr, fill them only when observable behavior changes. Whether an update is needed is judged by the criteria in "Work management"; when none is needed, write `none` with the reason. Using a default template does not reduce project-specific required fields. If the actual form is missing required content or contradicts itself, return first-time setup and incomplete scope to `setup-pustack`'s "Project setup preparation." For scope where setup is complete, update AGENTS and the document that owns that setting within approved scope; without authority, return the proposed update and resumption conditions. Do not work around it by creating another canonical source.
 
 ## Writing plan units
 

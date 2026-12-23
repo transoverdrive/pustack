@@ -102,6 +102,8 @@ pustack has no planning skill, on purpose. When you do want a written plan, ask 
 
 The [Multi-phase plan playbook](../../skills/poteto-mode/playbooks/multi-phase-plan.md) settles any remaining open questions by prototype, then writes one section per PR, each ending in proof that the change works. A passing test suite alone doesn't count as that proof. The plan is the deliverable. The playbook doesn't implement it, and execution starts only when you say go.
 
+When several Epics run in parallel and you need their order and dates, ask for a WBS. The [WBS playbook](../../skills/poteto-mode/playbooks/wbs.md) computes the schedule and makes an HTML overview, and unlike a plan, the WBS stays until you ask to delete it.
+
 For a migration, state the bar in the prompt:
 
 ```text

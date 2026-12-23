@@ -87,7 +87,7 @@ Issues 중심: 대상은 〈실제 저장소 URL〉이고 요구·계획·진행
 기존 항목이 있으면 재사용하고, 유형·계획 깊이와 실제 양식을 보여 주세요.
 ```
 
-Epic/CR 판정과 Full/Lightweight 판정은 별개이고 공유 계약·전환 위험이 드러나면 자동으로 Lightweight가 되지 않는다. 작은 확정 작업에 매번 문서나 Issue를 요구하지 않는다. 정본은 [계획과 작업 관리](../../references/common/planning.md)와 템플릿 4종(`templates/planning/`)이다.
+Epic/CR 판정과 Full/Lightweight 판정은 별개이고 공유 계약·전환 위험이 드러나면 자동으로 Lightweight가 되지 않는다. 작은 확정 작업에 매번 문서나 Issue를 요구하지 않는다. 정본은 [계획과 작업 관리](../../references/common/planning.md)와 템플릿 5종(`templates/planning/`)이다.
 
 ## 개발 요청부터 완료
 

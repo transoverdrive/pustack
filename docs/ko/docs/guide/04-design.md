@@ -102,6 +102,8 @@ pustack에는 계획 스킬이 없으며, 의도적인 선택이다. 문서화�
 
 [Multi-phase plan playbook](../../skills/poteto-mode/playbooks/multi-phase-plan.md)은 남은 열린 질문을 프로토타입으로 확정한 뒤, PR 하나당 한 섹션을 쓰고 각 섹션을 변경이 동작한다는 증명으로 끝낸다. 테스트 스위트 통과만으로는 그 증명이 되지 않는다. 계획이 산출물이다. playbook은 그것을 구현하지 않으며, 실행은 당신이 go라고 말할 때만 시작한다.
 
+여러 Epic을 나란히 진행하며 순서와 날짜가 필요하면 WBS를 요청한다. [WBS 플레이북](../../skills/poteto-mode/playbooks/wbs.md)이 일정을 계산하고 한눈에 보는 HTML을 만들며, WBS는 계획과 달리 지워 달라고 할 때까지 남는다.
+
 마이그레이션에서는 프롬프트에 기준을 명시한다:
 
 ```text

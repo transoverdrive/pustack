@@ -116,6 +116,7 @@ Match the task to a playbook and open its steps at `playbooks/<title>.md`, with 
 | Finding a cause only | investigation |
 | Checking a design premise | prototype or investigation |
 | An open design with no precedent or costly to reverse | architect |
+| A WBS or overall schedule; the order and dates of several Epics running in parallel; updating, replanning, or registering Issues from an existing WBS | wbs |
 | A plan with several steps, shared contracts, or transitions; an explicit request for detail; a request for only a plan | multi-phase-plan |
 | A behavior change, fix, or move with settled scope and approach | feature, bug-fix, or refactoring |
 | Explicitly creating or updating a plan or Issue whose content is settled, or its state, relationships, or closure | Direct management below |
@@ -125,4 +126,4 @@ Read in this order: approved and applicable guidance → the project's flow, pol
 
 Direct management does only the requested action, under `references/common/planning.md` "Work management." For confirmed scope and content, do not restart requirements questions; return only new requirements to requirements.
 
-Requirements, Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Visual parity, UI conformance, Authoring a skill, Eval, Babysit, Shipping, Autonomous run, Autopilot-full, Autopilot-stack, Session pickup, Pause safely, Multi-phase plan, Worktree cleanup, Opening a PR.
+Requirements, Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Visual parity, UI conformance, Authoring a skill, Eval, Babysit, Shipping, Autonomous run, Autopilot-full, Autopilot-stack, Session pickup, Pause safely, Multi-phase plan, WBS, Worktree cleanup, Opening a PR.

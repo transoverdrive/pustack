@@ -116,6 +116,7 @@ color: yellow
 | 원인 조사만 | investigation |
 | 설계 전제 검증 | prototype이나 investigation |
 | 선례 없는/되돌리기 비싼 미결 설계 | architect |
+| WBS·전체 일정 요청, 여러 Epic을 나란히 진행할 순서와 날짜, 기존 WBS의 갱신·재계산·Issue 등록 | wbs |
 | 여러 단계/공유 계약/전환 계획·명시 상세 요청·계획만 작성하는 요청 | multi-phase-plan |
 | 범위·접근이 정해진 동작 변경/수정/이동 | feature·bug-fix·refactoring |
 | 내용이 확정된 계획/Issue의 명시 생성·갱신, 또는 상태·관계·종료 | 아래 직접 관리 |
@@ -125,4 +126,4 @@ color: yellow
 
 직접 관리는 `references/common/planning.md` 「작업 관리」로 요청한 행위만 한다. 확정 범위·내용은 요구 질문을 다시 시작하지 않고 새 요구만 requirements로 반환한다.
 
-Requirements, Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Visual parity, UI conformance, Authoring a skill, Eval, Babysit, Shipping, Autonomous run, Autopilot-full, Autopilot-stack, Session pickup, Pause safely, Multi-phase plan, Worktree cleanup, Opening a PR.
+Requirements, Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Visual parity, UI conformance, Authoring a skill, Eval, Babysit, Shipping, Autonomous run, Autopilot-full, Autopilot-stack, Session pickup, Pause safely, Multi-phase plan, WBS, Worktree cleanup, Opening a PR.
