@@ -284,3 +284,11 @@ KO 정본 확정 뒤 EN을 12월 4일 중간 수정본에서 고쳐 가지 않�
 설정 화면, 알림 권한 요청, 푸시 알림, 앱 안의 알림함의 권장안을 새 문서로 만들었다(EN·KO). 상류에서 가져온 것은 없다.
 
 - 새 파일: `skills/ux-mode/references/settings.md`. 해당 화면을 계획하거나 만들거나 검토할 때만 읽는다. 연결한 곳은 `skills/ux-mode/playbooks/`의 `decide.md`, `sketch.md`, `realize.md`, `review.md`이고, 출처는 `skills/ux-mode/PROVENANCE.md`에 있다.
+
+## 2026-12-24 출시 화면의 작은 모양 수정 경로 추가
+
+출시된 화면의 간격·크기·색 같은 모양만 고치는 직접 요청이 화면 정의, DS 정합, 코드 분리, 갤러리 등록 때문에 멈추거나 커지지 않게 했다(EN·KO). 전후 캡처와 사용자 승인은 그대로다. 상류에서 가져온 것은 없다.
+
+- `skills/ux-mode/playbooks/realize.md`: 「출시 화면의 작은 모양 수정」을 더했다.
+- `skills/ux-mode/SKILL.md` 「시작 전」: 이 경로는 DS 상태 선언, DS나 화면 정의의 위치 선언, DS 정의가 없어도 진행한다.
+- `skills/poteto-mode/playbooks/ui-conformance.md` 절차 4·5: `realize`에 따라 갤러리에 등록하지 않은 화면을 뺀다.
