@@ -35,7 +35,7 @@
 |---|---|
 | 원문 유지(pstack 상류 파일) | 479 |
 | 본문 patch | 56 |
-| 신규(아래 표) | 59 |
+| 신규(아래 표) | 60 |
 | 신규: 스킬별 Codex 정책 `agents/openai.yaml`(직접 입력 전용, `allow_implicit_invocation: false` 두 줄). `deslop`의 것은 위 행에 들어 있다 | 57 |
 | 삭제(상류 파일) | 16 |
 
@@ -141,6 +141,7 @@
 | `skills/ux-mode/references/form.md` | 신규 | 2026-12-24 입력 폼과 AI 답변 |
 | `skills/ux-mode/references/list.md` | 신규 | 2026-12-24 목록·검색·필터 |
 | `skills/ux-mode/references/purchase.md` | 신규 | 2026-12-24 구매·결제 |
+| `skills/ux-mode/references/settings.md` | 신규 | 2026-12-24 설정·알림 |
 | `skills/ux-mode/references/states.md` | 신규 | 2026-12-14 UX 세 스킬 |
 | `skills/ux-mode/references/surfaces.md` | 신규 | 2026-12-14 UX 세 스킬 |
 | `skills/ux-mode/references/systems/`(hig, material, shadcn. 문서 176개와 `shadcn/docs/`의 공식 문서 원문 95개. 원문은 shadcn-ui/ui `b37b8de8`, Base UI v1.6.0, MIT, 수정 없음) | 신규 | 2026-12-22 기본 DS |
@@ -277,3 +278,9 @@ KO 정본 확정 뒤 EN을 12월 4일 중간 수정본에서 고쳐 가지 않�
 항목을 훑거나 검색하거나 걸러 보는 목록과 표 화면의 권장안을 새 문서로 만들었다(EN·KO). 상류에서 가져온 것은 없다.
 
 - 새 파일: `skills/ux-mode/references/list.md`. 해당 화면을 계획하거나 만들거나 검토할 때만 읽는다. 연결한 곳은 `skills/ux-mode/playbooks/`의 `decide.md`, `sketch.md`, `realize.md`, `review.md`이고, 출처는 `skills/ux-mode/PROVENANCE.md`에 있다.
+
+## 2026-12-24 설정·알림 권장안 추가
+
+설정 화면, 알림 권한 요청, 푸시 알림, 앱 안의 알림함의 권장안을 새 문서로 만들었다(EN·KO). 상류에서 가져온 것은 없다.
+
+- 새 파일: `skills/ux-mode/references/settings.md`. 해당 화면을 계획하거나 만들거나 검토할 때만 읽는다. 연결한 곳은 `skills/ux-mode/playbooks/`의 `decide.md`, `sketch.md`, `realize.md`, `review.md`이고, 출처는 `skills/ux-mode/PROVENANCE.md`에 있다.
