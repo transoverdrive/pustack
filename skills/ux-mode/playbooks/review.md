@@ -39,7 +39,8 @@
 | Grouping of information, options, controls, platform conventions | The matching sections of `references/ux-principles.md` |
 | Skeleton, navigation, overlays, lists, return | The matching sections of `references/flow-ia.md` |
 | States, feedback, input, actions that are hard to undo | The matching sections of `references/states.md` |
-| Chat between people | `references/chat.md` |
+| Chat | `references/chat.md` (recommendations; do not use its own items as grounds for `FAIL`, and judge breaches of the criteria it points to by those documents) |
+| Screens where values are entered and submitted | `references/form.md` (recommendations; do not use its own items as grounds for `FAIL`, and judge breaches of the criteria it points to by those documents) |
 | Price, consent, signup and cancellation, declining, permissions, loss warnings | `references/anti-slop.md` "Deceptive pattern review" |
 | Copy | `skills/ux-copy/references/copy.md` "Scope and product inputs" and the matching sections |
 | Rendered screens | `references/surfaces.md` "Overflow, clipping, and overlap"; if sheets, scrolling, and the keyboard move together, "Combined observation" |

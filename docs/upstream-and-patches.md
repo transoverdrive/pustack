@@ -35,7 +35,7 @@
 |---|---|
 | 원문 유지(pstack 상류 파일) | 479 |
 | 본문 patch | 56 |
-| 신규(아래 표) | 55 |
+| 신규(아래 표) | 56 |
 | 신규: 스킬별 Codex 정책 `agents/openai.yaml`(직접 입력 전용, `allow_implicit_invocation: false` 두 줄). `deslop`의 것은 위 행에 들어 있다 | 57 |
 | 삭제(상류 파일) | 16 |
 
@@ -137,6 +137,7 @@
 | `skills/ux-mode/references/direction.md` | 신규 | 2026-12-14 UX 세 스킬 |
 | `skills/ux-mode/references/ds-governance.md` | 신규 | 2026-12-14 UX 세 스킬 |
 | `skills/ux-mode/references/flow-ia.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/references/form.md` | 신규 | 2026-12-24 입력 폼과 AI 답변 |
 | `skills/ux-mode/references/states.md` | 신규 | 2026-12-14 UX 세 스킬 |
 | `skills/ux-mode/references/surfaces.md` | 신규 | 2026-12-14 UX 세 스킬 |
 | `skills/ux-mode/references/systems/`(hig, material, shadcn. 문서 176개와 `shadcn/docs/`의 공식 문서 원문 95개. 원문은 shadcn-ui/ui `b37b8de8`, Base UI v1.6.0, MIT, 수정 없음) | 신규 | 2026-12-22 기본 DS |
@@ -243,4 +244,12 @@ KO 정본 확정 뒤 EN을 12월 4일 중간 수정본에서 고쳐 가지 않�
 사람끼리 주고받는 채팅 화면의 묶음, 시각과 읽음, 전송과 스크롤 기준을 `ux-mode`에 더했다(EN·KO). 상류에서 가져온 것은 없다.
 
 - 새 파일: `skills/ux-mode/references/chat.md`. 채팅 화면을 계획하거나 만들거나 검토할 때만 읽는다.
+- 연결한 곳: `skills/ux-mode/playbooks/`의 `decide.md`, `sketch.md`, `realize.md`, `review.md`. 출처는 `skills/ux-mode/PROVENANCE.md`에 있다. 모두 위 표에 이미 있어 처분은 그대로다.
+
+## 2026-12-24 입력 폼과 AI 답변 권장안 추가
+
+값을 입력해 제출하는 화면의 권장안을 새 문서로 만들고, `chat.md`에 AI 답변을 더했다(EN·KO). 상류에서 가져온 것은 없다.
+
+- 화면 유형별 문서(`form.md`, `chat.md`)는 모두 권장안이다. hard gate나 원칙이 아니며, 자체 항목은 `FAIL` 근거로 쓰지 않는다. 이미 있던 `chat.md`의 절도 같다.
+- 새 파일: `skills/ux-mode/references/form.md`. 해당 화면을 계획하거나 만들거나 검토할 때만 읽는다.
 - 연결한 곳: `skills/ux-mode/playbooks/`의 `decide.md`, `sketch.md`, `realize.md`, `review.md`. 출처는 `skills/ux-mode/PROVENANCE.md`에 있다. 모두 위 표에 이미 있어 처분은 그대로다.
