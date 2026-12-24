@@ -120,6 +120,16 @@ class WbsTest(unittest.TestCase):
         self.fails("--from", "plan", "--done", "A1", "--write")
         self.fails("A1: 3.5 days are used up", "plan", "--from", "2027-01-11")
 
+        # A task that began on another day than planned counts from that day.
+        self.write(("D1", "", 1), ("A1", "D1", 5), ("B1", "A1", 1))
+        self.plan()
+        replan = "--from", "2027-01-08", "--done", "D1", "--started"
+        self.plan(*replan, "A1=2027-01-07")
+        self.assertEqual((self.dates("A1"), self.dates("B1")), ("01-07~01-13", "01-14~01-14"))
+        self.plan("--from", "2027-01-11")  # remembers the actual start day
+        self.assertEqual(self.dates("A1"), "01-07~01-13")
+        self.fails("the start day must be before 2027-01-11", "plan", "--from", "2027-01-11", "--started", "A1=2027-01-11")
+
         # Work that only waits for approval takes no session from the rest.
         self.write(("D1", "", 1, "user"), ("B1", "", 1, "user"), ("B2", "", 1), ("A1", "", 1), approvals=1, sessions=2, first="D1, B1")
         self.plan()

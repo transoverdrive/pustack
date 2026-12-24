@@ -130,6 +130,17 @@
 | chat.md AI 답변(AI임을 알리기, 답변을 첫 부분부터 읽기, 질문 예시) | NN/g AI chatbots | <https://www.nngroup.com/articles/ai-chatbots-design-guidelines/> | 갱신일 확인 안 함. 2026-12-24 조회 | 확인 안 함 | rewrite |
 | chat.md AI 답변(기다림, 멈춤과 실패) | AI SDK Chatbot, Error handling, Stopping streams | <https://ai-sdk.dev/docs/ai-sdk-ui/chatbot> , <https://ai-sdk.dev/docs/ai-sdk-ui/error-handling> , <https://ai-sdk.dev/docs/advanced/stopping-streams> | 갱신일 확인 안 함. 2026-12-24 조회 | 확인 안 함 | rewrite |
 | chat.md AI 답변(기다림, 질문 예시) | assistant-ui Thread | <https://www.assistant-ui.com/docs/ui/thread> | 갱신일 확인 안 함. 2026-12-24 조회 | 확인 안 함 | rewrite |
+| account.md 요구하는 때, 생체 인증 이름, 탈퇴 | Apple HIG Managing accounts, NN/g Login walls(2014) | <https://developer.apple.com/design/human-interface-guidelines/managing-accounts> , <https://www.nngroup.com/articles/login-walls/> | 갱신일 확인 안 함. 2026-12-24 조회 | Apple, 확인 안 함 | rewrite |
+| account.md 비밀번호, 로그인과 가입, 코드 확인, 재설정 | GOV.UK Password input, Passwords, Create accounts, Confirm a phone number, Confirm an email address | <https://design-system.service.gov.uk/components/password-input/> , <https://design-system.service.gov.uk/patterns/passwords/> , <https://design-system.service.gov.uk/patterns/create-accounts/> , <https://design-system.service.gov.uk/patterns/confirm-a-phone-number/> , <https://design-system.service.gov.uk/patterns/confirm-an-email-address/> | 갱신일 확인 안 함. 2026-12-24 조회 | OGL v3.0 | rewrite |
+| account.md 비밀번호, 로그인과 가입, 패스키 | web.dev Sign-in form, Sign-up form, Passkey checklist | <https://web.dev/articles/sign-in-form-best-practices> , <https://web.dev/articles/sign-up-form-best-practices> , <https://web.dev/articles/passkey-checklist> | 갱신일 확인 안 함. 2026-12-24 조회 | 확인 안 함 | rewrite |
+| account.md 로그인 실패, 이미 가입한 사람, 재설정 | OWASP Authentication, Forgot Password Cheat Sheet | <https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html> , <https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html> | 갱신일 확인 안 함. 2026-12-24 조회 | 확인 안 함 | rewrite |
+| account.md 비밀번호, 코드 확인 | NIST SP 800-63B-4 | <https://pages.nist.gov/800-63-4/sp800-63b/authenticators> | 갱신일 확인 안 함. 2026-12-24 조회 | 확인 안 함 | rewrite |
+| account.md 순서와 크기, 제공자 지침 | Google, Apple, Facebook, 카카오의 로그인 버튼 지침 | <https://developers.google.com/identity/branding-guidelines> , <https://developer.apple.com/design/human-interface-guidelines/sign-in-with-apple> , <https://developers.facebook.com/docs/facebook-login/userexperience/> , <https://developers.kakao.com/docs/ko/kakaologin/design-guide> | 갱신일 확인 안 함. 2026-12-24 조회 | 확인 안 함 | rewrite |
+| account.md 패스키 | Google Passkeys user journeys, Android Passkeys, FIDO Passkey Central | <https://developers.google.com/identity/passkeys/ux/user-journeys> , <https://developer.android.com/design/ui/mobile/guides/patterns/passkeys> , <https://www.passkeycentral.org/design-guidelines/> | 갱신일 확인 안 함. 2026-12-24 조회 | 확인 안 함 | rewrite |
+| account.md 동의 항목, 확인을 요청할 것 | 개인정보보호위원회 「개인정보 처리 통합 안내서」(2025.7. 사본으로 읽음) | <https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&mCode=G010030000&nttId=11352> | 갱신일 확인 안 함. 2026-12-24 조회 | 확인 안 함 | rewrite |
+| account.md 전체 동의, 순서와 크기 | 방송통신위원회 안내서(2014), KRDS 동의·로그인 | <https://www.kmcc.go.kr/download.do?fileSeq=40076> , <https://www.krds.go.kr/html/site/global/global_03.html> , <https://www.krds.go.kr/html/site/service/service_03_04.html> | 갱신일 확인 안 함. 2026-12-24 조회 | 확인 안 함 | rewrite |
+| account.md 광고 수신 | KISA 「불법스팸 방지 안내서」(2025.12) | <https://t1.kakaocdn.net/rocket/user-guide/latest-kisa-guide-1.pdf> | 갱신일 확인 안 함. 2026-12-24 조회 | 확인 안 함 | rewrite |
+| account.md 탈퇴 | Google Play 계정 삭제 요건, App Review Guidelines 5.1.1 | <https://support.google.com/googleplay/android-developer/answer/13327111> , <https://developer.apple.com/app-store/review/guidelines/> | 갱신일 확인 안 함. 2026-12-24 조회 | 확인 안 함 | rewrite |
 
 ## 표면, 토큰, DS 운영
 
@@ -242,3 +253,4 @@
 - 외부 자료의 실제 앱 동작, 견본 품질, 저자가 잰 수치는 확인하지 않았다.
 - chat.md의 바탕이 된 이미지 5장은 원출처와 이용 조건을 모른다. 문구와 그림은 옮기지 않고 뜻만 다시 썼다. 입력창 높이와 조합 중 Enter는 외부 출처 없이 검수에서 더한 기준이다.
 - form.md와 chat.md 「AI 답변」의 자료는 모두 영문이며 한국 서비스의 관행은 조사하지 못했다. 오류 개수를 토스트로 알리기, 단계 수가 바뀔 때 단계 이름 보이기, 답변 중에 보내기만 막기, 다시 생성에 실패하면 앞의 답변 두기는 같은 방식을 권한 자료를 찾지 못했거나 찾지 않은 작업 기준이다.
+- account.md: 2026년에 시행되거나 개정된 한국 개인정보 법령과 KISA 안내서 제8차(2026.11)의 원문, 네이버 로그인 버튼 지침, App Review Guidelines 4.8과 5.1.1의 전체 원문은 읽지 못했다. 2014년 안내서가 지금도 유효한지도 확인하지 못했다. 코드의 유효 시간(문자 2분, 이메일 10분), 많이 쓰는 수단은 크게·적게 쓰는 수단은 작게, 본인을 확인한 뒤 이미 가입했음을 알리기, 「나중에」를 고르면 패스키를 다시 권하지 않기는 같은 방식을 권한 자료를 찾지 못한 작업 기준이다.

@@ -2,7 +2,7 @@
 
 This document is a set of recommendations. It is not a hard gate or a principle: do not record a `FAIL` or a required finding only because something does not match it; record a non-blocking finding at most. If the product decided otherwise, follow that decision and do not raise a finding. Sentences written as plain statements are recommendations too. The criteria in other documents this one points to are not weakened, and breaches of them are judged by those documents.
 
-Applies only to screens where messages are exchanged (one-to-one, group, customer support, conversations with an AI). For conversations with an AI only, apply "AI answers" and "Sending and scrolling"; a sent mark on the question is not needed. Look at "Grouping and telling senders apart" and "Time and read receipts" only where the product has those marks. For support where an AI and an agent both appear, apply every section. In either case, scrolling while an AI answer is coming out follows "AI answers." Offer read receipts, resending, and message deletion only when the product has that feature.
+Applies only to screens where messages are exchanged (one-to-one, group, customer support, conversations with an AI). For conversations with an AI only, apply "AI answers" and "Sending and scrolling"; if the product shows names, times, or read receipts there, look at "Grouping and telling senders apart" and "Time and read receipts" too. A sent mark on the question is not needed. For support where an AI and an agent both appear, apply every section. In either case, scrolling while an AI answer is coming out follows "AI answers." Offer read receipts, resending, and message deletion only when the product has that feature.
 
 ## Grouping and telling senders apart
 

@@ -2,13 +2,13 @@
 """Check a WBS document, compute its schedule, and render it as HTML.
 
   wbs.py check <wbs.md>
-  wbs.py plan  <wbs.md> [--from DATE] [--done R1,P1] [--started B7] [--issues] [--write]
+  wbs.py plan  <wbs.md> [--from DATE] [--done R1,P1] [--started B7,A1=DATE] [--issues] [--write]
   wbs.py html  <wbs.md> [--issues] [--out FILE]
 
 The document is the only input. A comment such as <!-- wbs:tasks --> marks the table
 that follows it, and columns are read by position, so headings can be in any language.
 templates/planning/wbs.md shows every table. plan prints the schedule and changes the
-document only with --write. --issues reads issue states with gh and never writes to GitHub.
+document only with --write. A1=DATE gives the day A1 actually began. --issues reads issue states with gh and never writes to GitHub.
 Needs Python 3.9 or later and no packages.
 """
 
@@ -414,7 +414,8 @@ def plan(w, args):
     if errors:
         raise WbsError("\n".join(errors))
     origin = args.start or w.start
-    done, started, states = set(ids(args.done, "--done")), set(ids(args.started, "--started")), {}
+    began = {k: iso_date(d, f"--started {k}") for k, d in re.findall(rf"({ID})=([^,\s]+)", args.started)}
+    done, started, states = set(ids(args.done, "--done")), set(ids(re.sub(r"=[^,\s]+", "", args.started), "--started")), {}
     unknown = (done | started) - w.tasks.keys()
     if unknown:
         raise WbsError(f"no such task: {', '.join(sorted(unknown))}")
@@ -431,10 +432,13 @@ def plan(w, args):
     if reopened:
         raise WbsError("\n".join(f"{k}: finished in the schedule, but its issue is open. Add it to --started to resume it or to --done to keep it" for k in reopened))
     finished -= again
-    if ((done - finished) | (started - recorded) | again) and not args.start:
+    if ((done - finished) | (started - recorded) | again | began.keys()) and not args.start:
         raise WbsError("give the day to replan from with --from YYYY-MM-DD when reporting progress")
     if recorded and origin < w.planned:
         raise WbsError(f"progress is already recorded up to {w.planned}; plan from that day or later")
+    future = sorted(k for k, d in began.items() if d >= origin)
+    if future:
+        raise WbsError(f"--started: the start day must be before {origin}: {', '.join(future)}")
     done |= finished
     started = (started | recorded) - done
     early = sorted(f"{k} needs {d}" for k in done | started for d in w.tasks[k].deps if d not in done)
@@ -454,7 +458,7 @@ def plan(w, args):
             continue
         half[k] = t.half
         if k in started:
-            begin[k] = min(w.begin.get(k, before), before)
+            begin[k] = began.get(k) or min(w.begin.get(k, before), before)
             if k in w.afternoon and w.begin[k] == begin[k]:
                 afternoon.add(k)
             used = 2 * w.workdays(begin[k], before) - (k in afternoon)
@@ -462,7 +466,7 @@ def plan(w, args):
             if half[k] < 1 and t.approval and w.end.get(k, before) >= origin:
                 half[k] = 0  # the work is done and its approval is still due
             elif half[k] < 1:
-                raise WbsError(f"{k}: {used / 2:g} days are used up. In the task table, set its duration to that plus the days left")
+                raise WbsError(f"{k}: {used / 2:g} days are used up. In the task table, set its duration to that plus the days left. If it did not begin on {begin[k]}, give the actual day with --started {k}=YYYY-MM-DD")
     if not half:
         raise WbsError("no work is left to schedule")
 
@@ -688,7 +692,7 @@ def main(argv=None):
     p = commands["plan"]
     p.add_argument("--from", dest="start", type=dt.date.fromisoformat, help="first day to schedule (default: start)")
     p.add_argument("--done", default="", help="finished tasks, such as R1,P1")
-    p.add_argument("--started", default="", help="tasks under way; they keep their start day")
+    p.add_argument("--started", default="", help="tasks under way, such as B7,A1=2027-01-05; without a date they keep their start day in the schedule")
     p.add_argument("--tries", type=int, default=1500, help="orders to try")
     p.add_argument("--write", action="store_true", help="write the schedule into the document")
     commands["html"].add_argument("--out", help="default: next to the document")

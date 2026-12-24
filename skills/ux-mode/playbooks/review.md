@@ -39,8 +39,9 @@
 | Grouping of information, options, controls, platform conventions | The matching sections of `references/ux-principles.md` |
 | Skeleton, navigation, overlays, lists, return | The matching sections of `references/flow-ia.md` |
 | States, feedback, input, actions that are hard to undo | The matching sections of `references/states.md` |
-| Chat | `references/chat.md` (recommendations; do not use its own items as grounds for `FAIL`, and judge breaches of the criteria it points to by those documents) |
-| Screens where values are entered and submitted | `references/form.md` (recommendations; do not use its own items as grounds for `FAIL`, and judge breaches of the criteria it points to by those documents) |
+| Chat | `references/chat.md` (recommendations) |
+| Screens where values are entered and submitted | `references/form.md` (recommendations) |
+| Sign-in, signup, verification codes, password reset, consent at signup, account deletion | `references/account.md` (recommendations) |
 | Price, consent, signup and cancellation, declining, permissions, loss warnings | `references/anti-slop.md` "Deceptive pattern review" |
 | Copy | `skills/ux-copy/references/copy.md` "Scope and product inputs" and the matching sections |
 | Rendered screens | `references/surfaces.md` "Overflow, clipping, and overlap"; if sheets, scrolling, and the keyboard move together, "Combined observation" |
@@ -89,7 +90,7 @@ Write a result value and its grounds for each axis, and do not combine the six a
 | Can the user avoid memorizing or repeating? | Can earlier choices, information to compare, and help be seen where they are needed? Do frequent tasks avoid unnecessary re-entry and back-and-forth? |
 | Does what matters come first? | Are the information and actions the task needs not pushed aside by decoration or less important things? |
 
-- Look within the requested tasks and screens. If you can see the real behavior, carry the task through to the end.
+- Look within the requested tasks and screens. If you can see the real behavior, carry the task through to the end. Perform actions whose results are hard to undo, such as orders, payments, deletions, and messages to other people, only in a test environment or with a mock. If neither is available, stop just before the action and record the rest as not verified.
 - Write observed facts, estimated impact, and what you could not confirm separately. If you only saw captures, make no claims about transitions and recovery; if there is no usage data, make none about frequency and success rates.
 - For each problem, write its location, the observation, the criterion it runs into, the affected task, reproduction conditions, and the direction for improvement.
 - Set priority by the blocked task, the burden of recovering or working around, and the conditions under which it recurs, and write those grounds. Do not score or average.
