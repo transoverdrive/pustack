@@ -43,6 +43,7 @@
 | 값을 입력해 제출하는 화면 | `references/form.md`(권장안) |
 | 로그인, 가입, 본인 확인 코드, 비밀번호 재설정, 가입할 때의 동의, 탈퇴 | `references/account.md`(권장안) |
 | 가격 표시, 장바구니, 주문서, 결제, 결제 결과, 구독, 주문 취소와 환불 | `references/purchase.md`(권장안) |
+| 항목을 훑거나 검색하거나 걸러 보는 목록과 표 | `references/list.md`(권장안) |
 | 가격, 동의, 가입과 해지, 거절, 권한, 손실 경고 | `references/anti-slop.md` 「기만적 패턴 검토」 |
 | 문구 | `skills/ux-copy/references/copy.md` 「적용 범위와 제품 입력」과 해당 절 |
 | 렌더된 화면 | `references/surfaces.md` 「넘침·잘림·겹침」, 시트·스크롤·키보드가 함께 움직이면 「결합 관측」 |

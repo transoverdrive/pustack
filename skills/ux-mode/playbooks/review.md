@@ -43,6 +43,7 @@
 | Screens where values are entered and submitted | `references/form.md` (recommendations) |
 | Sign-in, signup, verification codes, password reset, consent at signup, account deletion | `references/account.md` (recommendations) |
 | Price display, cart, order form, payment, payment result, subscription, order cancellation and refund | `references/purchase.md` (recommendations) |
+| Lists and tables where items are scanned, searched, or filtered | `references/list.md` (recommendations) |
 | Price, consent, signup and cancellation, declining, permissions, loss warnings | `references/anti-slop.md` "Deceptive pattern review" |
 | Copy | `skills/ux-copy/references/copy.md` "Scope and product inputs" and the matching sections |
 | Rendered screens | `references/surfaces.md` "Overflow, clipping, and overlap"; if sheets, scrolling, and the keyboard move together, "Combined observation" |
