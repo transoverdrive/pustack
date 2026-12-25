@@ -153,6 +153,7 @@
 | `skills/ux-mode/templates/screen.md` | 신규 | 2026-12-14 UX 세 스킬 |
 | `skills/ux-mode/templates/screens-index.md` | 신규 | 2026-12-14 UX 세 스킬 |
 | `skills/ux-mode/templates/sketch-board.html` | 신규 | 2026-12-25 고정된 스케치 틀 |
+| `skills/ux-mode/templates/sketch-index.html` | 신규 | 2026-12-26 스케치 모음 틀과 그룹 |
 | `skills/ux-mode/templates/tokens.md` | 신규 | 2026-12-14 UX 세 스킬 |
 | `skills/poteto-mode/playbooks/ui-conformance.md` | 신규 | 2026-12-17 시험 결과(B6) |
 | `templates/planning/epic-detail.md` | 신규 | §6 E0b |
@@ -303,3 +304,13 @@ KO 정본 확정 뒤 EN을 12월 4일 중간 수정본에서 고쳐 가지 않�
 - `skills/ux-mode/templates/screen.md` 「lo-fi 시안」 칸: 화면 크기마다 링크를 적는다.
 - `skills/ux-mode/references/flow-ia.md` 「중복」: 겹치는 헤더 제목과 본문 제목, 뒤로나 닫기와 같은 일만 하는 버튼을 중복에 넣고, 남길 행동을 적었다.
 - `skills/ux-mode/references/form.md` 「단계 표시」: 단계 수가 달라지면 틀린 숫자를 보이지 않고, 본문 제목만으로 어느 단계인지 알 수 없을 때만 이름을 보인다.
+
+## 2026-12-26 스케치 모음 틀과 그룹
+
+흐름과 화면이 많은 스케치에서 원하는 것을 찾기 쉽게 하고, 스케치 모음을 매번 새로 만들지 않게 했다(EN·KO). 상류에서 가져온 것은 없다.
+
+- 새 파일: `skills/ux-mode/templates/sketch-index.html`. 열 때마다 보드(`?data`)에서 이름, 흐름, 화면, 그룹을 읽어 UX Flows와 Screens 탭으로 보인다. 보드 파일만 적는다. 읽지 못한 보드와 그룹에 빠진 항목은 경고로 보인다. KO와 함께 쓴다. 이전 틀의 보드는 읽지 못하므로 내용을 새 틀로 옮긴다.
+- `skills/ux-mode/templates/sketch-board.html`: `GROUPS`로 묶으면 위쪽 탭은 열린 그룹만 보인다. “전체 보기” 대신 모음으로 가는 “목록으로”를 보이고, `BOARD.list`가 `''`일 때만 “전체 보기”가 남는다. `GROUPS`가 없는 이전 보드 내용은 모든 탭을 보인다. 위치를 눌러 적는 코멘트 기능은 앱 안 브라우저의 주석 도구가 더 편해 뺐다.
+- `skills/ux-mode/playbooks/sketch.md`: 모든 세션이 첫 초안부터 AGENTS의 시안 위치 한 폴더에 만들고 갤러리 하나에 더한다. 세션마다 따로 만들어 목록이 갈라졌기 때문이다. 대상 화면의 보드와 그 줄만 고치고, 채택된 시안은 새 안이 채택될 때까지 남긴다.
+- `integrations/project-contract.md`: 선택 선언 「시안 위치」를 더했다. 없으면 화면 정의 위치의 `sketches/`다.
+- `skills/ux-mode/templates/screen.md` 「lo-fi 시안」 칸: 링크를 시안 위치 기준으로 적는다.

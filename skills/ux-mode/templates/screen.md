@@ -18,7 +18,7 @@
 - Key actions: <primary and secondary actions. Placement too, if a requirement set it or there is no sketch>
 - Entry and exit: <paths in and paths out>
 - State candidates: <reachable candidates and the conditions for reaching them>
-- Lo-fi sketch: <the black-and-white wireframe `sketch` adopted. Link to this screen in the board (`sketches/<file>.html#<screen_id>`), one link per screen size. Required for new and skeleton-change screens whose definition contains G1>
+- Lo-fi sketch: <the black-and-white wireframe `sketch` adopted. Link to this screen in the board (`<path to the board in the sketch location>#<screen_id>`), one link per screen size. Required for new and skeleton-change screens whose definition contains G1>
 
 ### Data connections
 

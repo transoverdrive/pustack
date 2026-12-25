@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>스케치 모음</title>
+<!-- Prototype gallery. Copy this file to index.html in the sketch location and change only the CONTENT block.
+     It reads the names, flows, screens, and groups from the boards each time it opens, so nothing else is written here.
+     Exception: for a language other than Korean, also change lang and translate the texts in <title>, <body>, and T. -->
+<style>
+html{scroll-padding-top:72px}*{box-sizing:border-box}[hidden]{display:none!important}body{font:14px/1.45 system-ui,sans-serif;margin:0;padding:12px 16px 32px;color:#111;background:#fff}a{color:inherit}ul{list-style:none;margin:0;padding:0}small{font-size:12px;color:#555;font-weight:400}
+h1{font-size:18px;margin:0}h2{font-size:16px;margin:20px 0 8px}h3{font-size:14px;margin:0 0 4px;border-bottom:2px solid #111;padding-bottom:4px}
+.top{position:sticky;top:0;z-index:1;margin:-12px -16px 0;padding:8px 16px;background:#fff;border-bottom:1px solid #999;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}[role=tablist]{display:flex}
+[role=tab]{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border:1px solid #333;background:#fff;color:#111;cursor:pointer}[role=tab]+[role=tab]{border-left:0}[role=tab][aria-selected=true]{background:#111;color:#fff}
+details{font-size:13px;color:#444;margin:8px 0}summary{cursor:pointer;padding:12px 0}details p{margin:4px 0}.bad{color:#b00020;font-weight:700;white-space:pre-wrap;margin:8px 0}
+.flows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:16px 20px}
+.flows>section:only-child{grid-column:1/-1}.flows>section:only-child ul{columns:270px;column-gap:20px}.flows li{break-inside:avoid}
+.flows a{display:flex;gap:8px;padding:6px 4px;min-height:44px;border-bottom:1px solid #ddd;text-decoration:none}.flows a:hover,.flows a:focus-visible{background:#eee}.flows i{font-style:normal;font-weight:700;min-width:22px;text-align:right}.flows a small{display:block;word-break:keep-all}
+.screens,.screens ul{display:flex;flex-wrap:wrap}.screens{gap:16px 24px}.screens ul{gap:8px}.screens li{position:relative;min-width:100px;display:flex;flex-direction:column}
+.th{border:1px solid #999;overflow:hidden;margin-bottom:4px}.th iframe{border:0;transform-origin:0 0;pointer-events:none}.screens li:hover .th{outline:3px solid #888}
+.go{text-decoration:none;font-size:13px;font-weight:700}.go:after{content:"";position:absolute;inset:0}.doc{position:relative;font-size:12px;min-height:32px;display:flex;align-items:center;width:max-content}
+.read{position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none}
+</style></head><body>
+<div class="top"><h1>스케치 모음</h1><div role="tablist" aria-label="보는 방식"><button role="tab" id="tf" aria-controls="flows">UX Flows</button><button role="tab" id="ts" aria-controls="screens">Screens</button></div></div>
+<details><summary>보는 방법</summary><p>UX Flows는 사용자가 지나가는 순서대로, Screens는 한 화면의 모든 상태를 보여줍니다. 번호는 바뀌지 않는 이름이라 그룹 안에서 이어지지 않을 수 있습니다.</p><div id="notes"></div></details>
+<noscript><p style="padding:16px">스케치 모음은 스크립트가 켜진 브라우저에서 보입니다. 파일을 Safari나 Chrome에서 열어 주세요.</p></noscript>
+<p id="wait" hidden>스케치를 읽는 중입니다.</p><div id="bad" role="alert"></div>
+<div role="tabpanel" id="flows" aria-labelledby="tf"></div><div role="tabpanel" id="screens" aria-labelledby="ts"></div>
+<script>
+/* ===== CONTENT START ===== */
+// Every board in this folder, one line each such as 'sign_up.html', in the order to show them. Sessions share this list, so add or remove only your own lines.
+const BOARDS=[
+];
+/* ===== CONTENT END ===== */
+const T={rest:'그룹 없음',steps:n=>`${n}\u2060단계`,states:n=>`상태 ${n}개`,doc:'화면 정의',unread:' 파일을 읽지 못했습니다. 파일 이름이 맞는지, 지금 스케치 틀로 만든 파일인지 확인해 주세요.'};
+const $=id=>document.getElementById(id),el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const read=BOARDS.map(()=>null),late=new Set(),url=f=>encodeURI(f);
+const flow=f=>x=>el('li',{},el('a',{href:`${url(f)}#flow-${x.no}`},el('i',{textContent:x.no}),el('span',{},el('b',{textContent:x.name}),el('small',{textContent:[x.way.join(' → '),T.steps(x.steps)].filter(Boolean).join(' · ')}))));
+// The preview is a small picture of the first state, at most 160 wide and 162 high.
+const screen=(f,d)=>x=>{const k=Math.min(160/d.w,162/d.h),th=el('div',{className:'th'}),pic=el('iframe',{loading:'lazy',tabIndex:-1,src:`${url(f)}?preview#${x.key}`});pic.setAttribute('aria-hidden','true');
+ th.style.cssText=`width:${d.w*k+2}px;height:${d.h*k+2}px`;pic.style.cssText=`width:${d.w}px;height:${d.h}px;transform:scale(${k})`;th.append(pic);
+ return el('li',{},th,el('a',{className:'go',href:`${url(f)}#${x.key}`,textContent:x.name}),el('small',{textContent:T.states(x.states)}),...x.doc?[el('a',{className:'doc',href:encodeURI(x.doc),textContent:T.doc})]:[])};
+function part(list,groups,draw){const used=new Set(groups.flatMap(g=>g.keys)),rest=list.filter(x=>!used.has(x.key)),all=groups.filter(g=>g.keys.length).map(g=>[g.name,g.keys.map(k=>list.find(x=>x.key==k))]);if(rest.length)all.push([groups.length?T.rest:'',rest]);
+ return all.map(([name,l])=>el('section',{},...name?[el('h3',{textContent:name+' '},el('small',{textContent:l.length}))]:[],el('ul',{},...l.map(draw))))}
+function draw(){$('wait').hidden=true;const done=read.map((d,i)=>[BOARDS[i],d]).filter(([,d])=>d),total=k=>done.reduce((n,[,d])=>n+d[k].length,0);
+ $('tf').textContent=`UX Flows ${total('flows')}`;$('ts').textContent=`Screens ${total('screens')}`;
+ for(const [id,key,one] of [['flows','f',flow],['screens','s',screen]])$(id).replaceChildren(...done.flatMap(([f,d])=>[el('h2',{textContent:d.title}),el('div',{className:id},...part(d[id],d.groups[key],one(f,d)))]));
+ $('notes').replaceChildren(...[...new Set(done.map(([,d])=>d.notes).filter(Boolean))].map(x=>el('p',{textContent:x})));
+ $('bad').replaceChildren(...BOARDS.map((f,i)=>read[i]?read[i].problems?[`${f}\n${read[i].problems}`]:[]:late.has(i)?[el('a',{href:url(f),textContent:f}),T.unread]:[]).filter(x=>x.length).map(x=>el('p',{className:'bad'},...x)));
+ if(!location.hash&&!total('flows')&&total('screens'))pick('screens')}
+// Draw once every board has answered or been given up on, so the previews load only once.
+const settle=()=>{if(read.every((d,i)=>d||late.has(i)))draw()};
+const frames=BOARDS.map((f,i)=>{const e=el('iframe',{className:'read',tabIndex:-1,src:`${url(f)}?data`});e.setAttribute('aria-hidden','true');
+ // A board answers before its load event. The longer wait is for a browser that sends no load event for a missing file.
+ const giveUp=()=>{if(!read[i]){late.add(i);settle()}};e.onload=()=>setTimeout(giveUp,500);setTimeout(giveUp,5000);return e});
+addEventListener('message',e=>{const i=frames.findIndex(x=>x.contentWindow&&x.contentWindow==e.source);if(i<0||!e.data?.sketchBoard)return;read[i]=e.data;settle()});
+document.body.append(...frames);$('wait').hidden=false;settle();
+const tabs=[['flows','tf'],['screens','ts']];
+function pick(id){tabs.forEach(([p,b])=>{const on=p==id;$(p).hidden=!on;$(b).setAttribute('aria-selected',on);$(b).tabIndex=on?0:-1})}
+tabs.forEach(([p,b],i)=>{$(b).onclick=()=>{try{history.replaceState(null,'','#'+p)}catch{}pick(p);scrollTo(0,0)};$(b).onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){const n=$(tabs[1-i][1]);n.click();n.focus()}}});
+const route=()=>pick(location.hash=='#screens'?'screens':'flows');addEventListener('hashchange',route);route();
+</script></body></html>
