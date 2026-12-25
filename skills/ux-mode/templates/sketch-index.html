@@ -29,7 +29,7 @@ details{font-size:13px;color:#444;margin:8px 0}summary{cursor:pointer;padding:12
 const BOARDS=[
 ];
 /* ===== CONTENT END ===== */
-const T={rest:'그룹 없음',steps:n=>`${n}\u2060단계`,states:n=>`상태 ${n}개`,doc:'화면 정의',unread:' 파일을 읽지 못했습니다. 파일 이름이 맞는지, 지금 스케치 틀로 만든 파일인지 확인해 주세요.'};
+const T={rest:'그룹 없음',steps:n=>`${n}\u2060단계`,states:n=>`상태 ${n}개`,doc:'화면 정의',unread:' 파일을 읽지 못했습니다. 파일 이름이 맞는지, 지금 스케치 틀로 만든 파일인지 확인해 주세요.',alone:'스케치를 하나도 읽지 못했습니다. 이 창이 파일을 하나만 따로 열어 옆에 있는 스케치를 읽지 못한 것일 수 있습니다. Safari나 Chrome에서 열거나, 로컬 서버 주소(http://127.0.0.1:…)로 열어 주세요.'};
 const $=id=>document.getElementById(id),el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 const read=BOARDS.map(()=>null),late=new Set(),url=f=>encodeURI(f);
 const flow=f=>x=>el('li',{},el('a',{href:`${url(f)}#flow-${x.no}`},el('i',{textContent:x.no}),el('span',{},el('b',{textContent:x.name}),el('small',{textContent:[x.way.join(' → '),T.steps(x.steps)].filter(Boolean).join(' · ')}))));
@@ -43,7 +43,9 @@ function draw(){$('wait').hidden=true;const done=read.map((d,i)=>[BOARDS[i],d]).
  $('tf').textContent=`UX Flows ${total('flows')}`;$('ts').textContent=`Screens ${total('screens')}`;
  for(const [id,key,one] of [['flows','f',flow],['screens','s',screen]])$(id).replaceChildren(...done.flatMap(([f,d])=>[el('h2',{textContent:d.title}),el('div',{className:id},...part(d[id],d.groups[key],one(f,d)))]));
  $('notes').replaceChildren(...[...new Set(done.map(([,d])=>d.notes).filter(Boolean))].map(x=>el('p',{textContent:x})));
- $('bad').replaceChildren(...BOARDS.map((f,i)=>read[i]?read[i].problems?[`${f}\n${read[i].problems}`]:[]:late.has(i)?[el('a',{href:url(f),textContent:f}),T.unread]:[]).filter(x=>x.length).map(x=>el('p',{className:'bad'},...x)));
+ // Outside http, a viewer that opens one file on its own cannot read the boards next to it.
+ const alone=BOARDS.length&&!done.length&&!location.protocol.startsWith('http')?[[T.alone]]:[];
+ $('bad').replaceChildren(...alone.concat(BOARDS.map((f,i)=>read[i]?read[i].problems?[`${f}\n${read[i].problems}`]:[]:late.has(i)?[el('a',{href:url(f),textContent:f}),T.unread]:[])).filter(x=>x.length).map(x=>el('p',{className:'bad'},...x)));
  if(!location.hash&&!total('flows')&&total('screens'))pick('screens')}
 // Draw once every board has answered or been given up on, so the previews load only once.
 const settle=()=>{if(read.every((d,i)=>d||late.has(i)))draw()};

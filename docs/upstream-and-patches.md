@@ -312,5 +312,6 @@ KO 정본 확정 뒤 EN을 12월 4일 중간 수정본에서 고쳐 가지 않�
 - 새 파일: `skills/ux-mode/templates/sketch-index.html`. 열 때마다 보드(`?data`)에서 이름, 흐름, 화면, 그룹을 읽어 UX Flows와 Screens 탭으로 보인다. 보드 파일만 적는다. 읽지 못한 보드와 그룹에 빠진 항목은 경고로 보인다. KO와 함께 쓴다. 이전 틀의 보드는 읽지 못하므로 내용을 새 틀로 옮긴다.
 - `skills/ux-mode/templates/sketch-board.html`: `GROUPS`로 묶으면 위쪽 탭은 열린 그룹만 보인다. “전체 보기” 대신 모음으로 가는 “목록으로”를 보이고, `BOARD.list`가 `''`일 때만 “전체 보기”가 남는다. `GROUPS`가 없는 이전 보드 내용은 모든 탭을 보인다. 위치를 눌러 적는 코멘트 기능은 앱 안 브라우저의 주석 도구가 더 편해 뺐다.
 - `skills/ux-mode/playbooks/sketch.md`: 모든 세션이 첫 초안부터 AGENTS의 시안 위치 한 폴더에 만들고 갤러리 하나에 더한다. 세션마다 따로 만들어 목록이 갈라졌기 때문이다. 대상 화면의 보드와 그 줄만 고치고, 채택된 시안은 새 안이 채택될 때까지 남긴다.
+- 같은 날 실제로 써 본 세션들의 의견으로 보완: `sketch.md`에 로컬 서버로 여는 때, 커밋 전 보드의 주인 확인, 캡처를 허용하지 않는 프로젝트의 완료 판정(`N/A`), 저장소 밖에 있는 정의 초안의 링크를 더했다. `sketch-index.html`은 파일로 열어 하나도 읽지 못했을 때 그 원인과 여는 방법을 먼저 보인다.
 - `integrations/project-contract.md`: 선택 선언 「시안 위치」를 더했다. 없으면 화면 정의 위치의 `sketches/`다.
 - `skills/ux-mode/templates/screen.md` 「lo-fi 시안」 칸: 링크를 시안 위치 기준으로 적는다.
