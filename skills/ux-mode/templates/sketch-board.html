@@ -5,19 +5,21 @@
      Exception: for a language other than Korean, also change lang and translate the texts in <body>, the text in the missing-key line, and T in the comment code.
      ?preview shows only the first frame (for #<screen ID>, that screen's first entry in FRAMES), without the flow list, notes, and comments, for the small preview in the gallery. -->
 <style>
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#eee;color:#111}
-body>header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #999;display:flex;align-items:center;gap:8px;padding:4px 8px}
+*{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;font:15px/1.5 system-ui,sans-serif;background:#eee;color:#111}
+body>header{flex:none;z-index:5;background:#fff;border-bottom:1px solid #999;display:flex;align-items:center;gap:8px;padding:4px 8px}
 h1{font-size:17px;margin:0}#menu button,#all,#opt{font:inherit;font-size:14px;min-height:44px;border:1px solid #888;background:#fff;color:#111;cursor:pointer;padding:0 12px}#all,#opt{flex:none}
 #menu{width:min(720px,calc(100% - 24px));max-height:85vh;overflow:auto;border:1px solid #333;border-radius:12px;padding:16px}#menu::backdrop{background:#0008}
 #menu .top{display:flex;justify-content:space-between;align-items:center;gap:8px}#menu p{font-size:13px;color:#444;margin:8px 0}#menu h2{font-size:15px;margin:12px 0 6px}.list{display:flex;flex-wrap:wrap;gap:6px}
 button[aria-pressed=true]{background:#111!important;color:#fff!important}
 .tabs{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;position:relative}.tabs::-webkit-scrollbar{display:none}
 .tabs button{font:inherit;font-size:14px;min-height:44px;flex:none;white-space:nowrap;padding:0 12px;border:1px solid #888;background:#fff;cursor:pointer}
-body>main{isolation:isolate;padding:20px 16px 120px;overflow-x:auto}#row{display:flex;align-items:flex-start;width:max-content}
+body>main{isolation:isolate;padding:20px 16px 120px;flex:1;min-height:0;overflow:auto}
+/* Keep the scroll bar in view: a plain mouse has no other way to move sideways. */
+body>main::-webkit-scrollbar{width:14px;height:14px}body>main::-webkit-scrollbar-thumb{background:#888;border:3px solid #eee;border-radius:7px}#row{display:flex;align-items:flex-start;width:max-content}
 #row>.arrow{width:96px;flex:none;margin-top:300px;text-align:center;font-size:12px;color:#333}
 #row>.arrow i{display:block;border-top:2px solid #111;position:relative;margin-top:4px}
 #row>.arrow i:after{content:"";position:absolute;right:0;top:-6px;border:5px solid transparent;border-left-color:#111}
-#row>.gap{width:32px;flex:none}#row>.cell{width:var(--w);flex:none;scroll-margin:64px}
+#row>.gap{width:32px;flex:none}#row>.cell{width:var(--w);flex:none;scroll-margin:12px}
 .cap{font-size:12px;color:#444;height:40px}.cap b{display:block;font-size:14px;color:#111}
 .ph{width:var(--w);min-height:var(--h);background:#fff;border:2px solid #333;border-radius:20px;display:flex;flex-direction:column;overflow:hidden}
 #row>.hit>.ph{outline:5px solid #888}.ph .in{padding:16px 20px;flex:1;display:flex;flex-direction:column;gap:12px}
@@ -43,7 +45,7 @@ h2{font-size:21px;line-height:1.35;margin:4px 0}.sub{color:#555;margin:0}.sm{fon
 #row>.arrow.alt i{border-top-style:dashed}.opt .lab{color:#555}
 .no{display:inline-block;min-width:20px;height:20px;border-radius:10px;background:#0057b8;color:#fff;font:700 12px/20px system-ui;text-align:center}ol.n li::marker{color:#0057b8;font-weight:700}
 [data-go]{cursor:pointer}#opt{max-width:35vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#warn{color:#b00020;font-weight:700;white-space:pre-wrap;margin:0 0 12px}.preview>header,.preview .n,.preview .cap,.preview #warn,.preview #row>:not(:first-child){display:none}.preview>main{padding:0}
+#warn{color:#b00020;font-weight:700;white-space:pre-wrap;margin:0 0 12px}.preview>header,.preview .n,.preview .cap,.preview #warn,.preview #row>:not(:first-child){display:none}.preview>main{padding:0;overflow:hidden}
 /* CONTENT STYLE START */
 body{--w:360px;--h:720px} /* screen size of the shipping surface */
 /* CONTENT STYLE END */
@@ -137,11 +139,13 @@ row.onclick=e=>{const c=e.target.closest('#row>.cell');if(!c||!e.target.closest(
 // The board is drawn with div and span too, so give those the keyboard and screen reader behavior of a button.
 row.onkeydown=e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches('[data-press]')){e.preventDefault();e.target.click()}};
 function openFrame(id){if(!FRAMES[id])return;if(FRAMES[id].s)show('s',FRAMES[id].s,id);else if(flowWith(id))show('f',flowWith(id),id)}
-const tab=(el,kind,key)=>[tabs,document.getElementById(el)].forEach(p=>{const b=document.createElement('button');b.textContent=kind=='s'?nameOf(key):key;b.dataset.k=kind+key;b.onclick=()=>{menu.close();trail=[];show(kind,key);scrollTo(0,0)};p.append(b)});
+const tab=(el,kind,key)=>[tabs,document.getElementById(el)].forEach(p=>{const b=document.createElement('button');b.textContent=kind=='s'?nameOf(key):key;b.dataset.k=kind+key;b.onclick=()=>{menu.close();trail=[];show(kind,key);document.querySelector('main').scrollTop=0};p.append(b)});
 const screens=[...new Set(Object.values(FRAMES).map(f=>f.s).filter(Boolean))];
 Object.keys(FLOWS).forEach(k=>tab('ft','f',k));screens.forEach(k=>tab('st','s',k));
 document.title=document.getElementById('mt').textContent=BOARD.title;document.getElementById('notes').textContent=BOARD.notes;
 document.getElementById('all').onclick=()=>menu.showModal();document.getElementById('shut').onclick=()=>menu.close();menu.onclick=e=>{if(e.target==menu)menu.close()};
+// A plain mouse wheel moves the one-line list sideways.
+tabs.addEventListener('wheel',e=>{if(!e.deltaX&&e.deltaY){e.preventDefault();tabs.scrollLeft+=e.deltaY*(e.deltaMode?16:1)}},{passive:false});
 // Changing the option keeps the place the viewer is looking at.
 function setOption(n){const m=document.querySelector('main'),x=m.scrollLeft,at=[...row.querySelectorAll(':scope>.cell')].findIndex(c=>c.classList.contains('hit'));option=n;optBtn.textContent=BOARD.options[n];show(...now);m.scrollLeft=x;if(at>=0)row.querySelectorAll(':scope>.cell')[at].classList.add('hit')}
 if(BOARD.options.length>1){optBtn.hidden=false;optBtn.textContent=BOARD.options[0];optBtn.onclick=()=>setOption((option+1)%BOARD.options.length)}
@@ -167,7 +171,7 @@ const SketchComments = (() => {
     :host{all:initial}*{box-sizing:border-box;font:15px/1.5 system-ui,sans-serif;color:#111}
     button{min-height:44px;padding:0 14px;border:1px solid #111;border-radius:8px;background:#fff;cursor:pointer}
     button.p,button[aria-pressed=true]{background:#111;color:#fff}button:disabled{background:#ddd;border-color:#ddd;color:#555;cursor:default}
-    .bar{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+    .bar{position:fixed;right:20px;bottom:24px;z-index:2147483000;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
     .hint{background:#111;color:#fff;border-radius:8px;padding:8px 12px}[hidden]{display:none!important}
     dialog{width:min(560px,calc(100% - 24px));max-height:85vh;overflow:auto;border:1px solid #333;border-radius:12px;padding:16px;margin:auto auto 12px}
     dialog::backdrop{background:#0006}h2{font-size:17px;font-weight:700;margin:0 0 4px}p{margin:0 0 10px}.sm{font-size:13px;color:#444}
