@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title></title>
+<!-- Lo-fi sketch board. Copy this file and change only the two CONTENT blocks.
+     Exception: for a language other than Korean, also change lang and translate the texts in <body>, the text in the missing-key line, and T in the comment code.
+     ?preview shows only the first frame (for #<screen ID>, that screen's first entry in FRAMES), without the flow list, notes, and comments, for the small preview in the gallery. -->
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#eee;color:#111}
+body>header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #999;display:flex;align-items:center;gap:8px;padding:4px 8px}
+h1{font-size:17px;margin:0}#menu button,#all,#opt{font:inherit;font-size:14px;min-height:44px;border:1px solid #888;background:#fff;color:#111;cursor:pointer;padding:0 12px}#all,#opt{flex:none}
+#menu{width:min(720px,calc(100% - 24px));max-height:85vh;overflow:auto;border:1px solid #333;border-radius:12px;padding:16px}#menu::backdrop{background:#0008}
+#menu .top{display:flex;justify-content:space-between;align-items:center;gap:8px}#menu p{font-size:13px;color:#444;margin:8px 0}#menu h2{font-size:15px;margin:12px 0 6px}.list{display:flex;flex-wrap:wrap;gap:6px}
+button[aria-pressed=true]{background:#111!important;color:#fff!important}
+.tabs{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;position:relative}.tabs::-webkit-scrollbar{display:none}
+.tabs button{font:inherit;font-size:14px;min-height:44px;flex:none;white-space:nowrap;padding:0 12px;border:1px solid #888;background:#fff;cursor:pointer}
+body>main{isolation:isolate;padding:20px 16px 120px;overflow-x:auto}#row{display:flex;align-items:flex-start;width:max-content}
+#row>.arrow{width:96px;flex:none;margin-top:300px;text-align:center;font-size:12px;color:#333}
+#row>.arrow i{display:block;border-top:2px solid #111;position:relative;margin-top:4px}
+#row>.arrow i:after{content:"";position:absolute;right:0;top:-6px;border:5px solid transparent;border-left-color:#111}
+#row>.gap{width:32px;flex:none}#row>.cell{width:var(--w);flex:none;scroll-margin:64px}
+.cap{font-size:12px;color:#444;height:40px}.cap b{display:block;font-size:14px;color:#111}
+.ph{width:var(--w);min-height:var(--h);background:#fff;border:2px solid #333;border-radius:20px;display:flex;flex-direction:column;overflow:hidden}
+#row>.hit>.ph{outline:5px solid #888}.ph .in{padding:16px 20px;flex:1;display:flex;flex-direction:column;gap:12px}
+.bar{height:52px;display:flex;align-items:center;padding:0 6px}.bar button,.lk{border:0;background:none;font:inherit;cursor:pointer;min-height:48px;padding:0 10px}
+.bar span{flex:1;font-weight:600}.lk{text-decoration:underline;align-self:flex-start;padding:0}.bar .lk{align-self:center;padding:0 10px}
+h2{font-size:21px;line-height:1.35;margin:4px 0}.sub{color:#555;margin:0}.sm{font-size:13px;color:#555;margin:0}
+.btn{font:inherit;min-height:50px;border:1px solid #111;background:#fff;width:100%;border-radius:8px;cursor:pointer;padding:8px 12px}
+.btn.p{background:#111;color:#fff;font-weight:600}.btn.off{background:#ddd;border-color:#ddd;color:#666}.push{margin-top:auto}
+.f{border:1px solid #888;border-radius:6px;min-height:50px;padding:12px}.lab{font-size:13px;font-weight:600;margin-bottom:4px}
+.err{border-left:4px solid #111;padding:6px 10px;font-weight:600;font-size:14px;background:#f2f2f2}
+.info{background:#f2f2f2;padding:10px 12px;font-size:14px;border-radius:6px}
+.seg{display:flex}.seg button{flex:1;font:inherit;min-height:48px;border:1px solid #888;background:#fff;cursor:pointer}.seg .on{background:#333;color:#fff}
+.opt{border:1px solid #888;border-radius:8px;padding:12px;text-align:left;font:inherit;background:#fff;width:100%;display:block}.opt.on{border:3px solid #111;padding:10px}.opt b{display:block}
+.chk{display:flex;gap:10px;align-items:flex-start;min-height:48px;padding:8px 0}.chk:before{content:"";width:22px;height:22px;border:2px solid #333;flex:none}.chk.on:before{content:"✓";text-align:center;line-height:18px;font-weight:700}.chk u{margin-left:auto;flex:none}
+.li{display:flex;align-items:center;gap:8px;min-height:56px;border-bottom:1px solid #ddd;cursor:pointer;background:none;border-width:0 0 1px;font:inherit;text-align:left;width:100%;padding:8px 0}.li span:first-child{flex:1;min-width:0}.li small{color:#555;display:block}
+.img{border:1px dashed #777;display:flex;align-items:center;justify-content:center;text-align:center;color:#555;font-size:13px;min-height:190px;background:repeating-linear-gradient(45deg,#fafafa 0 10px,#f0f0f0 10px 20px)}
+.dim{background:#777;flex:1;display:flex;flex-direction:column}.sheet{margin-top:auto;background:#fff;padding:20px;display:flex;flex-direction:column;gap:12px}.dlg{width:min(400px,calc(100% - 40px));margin:auto;background:#fff;padding:20px;display:flex;flex-direction:column;gap:12px}
+.nav{display:flex;border-top:1px solid #999}.nav span{flex:1;text-align:center;padding:14px 0;font-size:13px;color:#666}.nav .on{color:#111;font-weight:700}
+.spin{width:36px;height:36px;border:4px solid #ccc;border-top-color:#111;border-radius:50%;margin:auto auto 0}.mid{text-align:center;margin-bottom:auto}
+.ext .ph{border-style:dashed}ol.n{padding-left:22px;font-size:13px;color:#333;margin:10px 0}.n li{margin-bottom:4px}
+.scroll{display:flex;overflow-x:auto}.scroll table{width:auto}.scroll td{min-width:58px}
+
+#row>.arrow.alt i{border-top-style:dashed}.opt .lab{color:#555}
+.no{display:inline-block;min-width:20px;height:20px;border-radius:10px;background:#0057b8;color:#fff;font:700 12px/20px system-ui;text-align:center}ol.n li::marker{color:#0057b8;font-weight:700}
+[data-go]{cursor:pointer}#opt{max-width:35vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#warn{color:#b00020;font-weight:700;white-space:pre-wrap;margin:0 0 12px}.preview>header,.preview .n,.preview .cap,.preview #warn,.preview #row>:not(:first-child){display:none}.preview>main{padding:0}
+/* CONTENT STYLE START */
+body{--w:360px;--h:720px} /* screen size of the shipping surface */
+/* CONTENT STYLE END */
+</style></head><body>
+<header><button id="all" aria-haspopup="dialog">전체 보기</button><button id="opt" hidden></button><nav class="tabs" id="tabs" aria-label="흐름과 화면"></nav></header>
+<dialog id="menu" aria-labelledby="mt"><div class="top"><h1 id="mt"></h1><button id="shut">닫기</button></div>
+<p id="notes"></p>
+<h2>흐름</h2><div class="list" id="ft"></div><h2>화면별</h2><div class="list" id="st"></div></dialog>
+<main><p id="warn" role="alert"></p><div class="row" id="row"></div></main>
+<script>
+/* ===== DRAWING HELPERS: use, or add your own in CONTENT ===== */
+// frame(screen ID or '' for a place outside the product, state name, html or [html per option], ...notes)
+const frame=(s,t,h,...n)=>({s,t,h,n});
+const GO=go=>go?`data-go="${go}"`:'';
+// Buttons: data-go="<frame key>" opens that frame, data-back returns to the frame left after a jump to another view, and otherwise goes to the frame before in the flow.
+const B=(t,go,c='')=>`<button class="btn ${c}" ${GO(go)}>${t}</button>`;  // secondary action
+const P=(t,go)=>B(t,go,'p push');                                                               // primary action, pinned to the bottom
+const OFF=t=>`<button class="btn off push" aria-disabled="true">${t}</button>`;                 // primary action, disabled
+const L=(t,go)=>`<button class="lk" ${GO(go)}>${t}</button>`;                  // text action
+// bar(title, right side, go): give go when back leads somewhere other than the frame before, such as from the second state of a screen
+const bar=(t='',r='',go)=>`<div class="bar"><button data-back ${GO(go)} aria-label="${BOARD.back}">←</button><span>${t}</span>${r}</div>`;
+// nav and seg items: 'text' or ['text','frame key']
+const nav=(a,on)=>`<div class="nav">${a.map(x=>[x].flat()).map(([x,go])=>`<span ${GO(go)} class="${x==on?'on':''}">${x}</span>`).join('')}</div>`;
+const H=(t,s)=>`<h2>${t}</h2>${s?`<p class="sub">${s}</p>`:''}`;                               // title and one supporting line
+const F=(l,v='',go)=>`<div ${GO(go)}><div class="lab">${l}</div><div class="f">${v}</div></div>`;               // field
+const C=(t,on,go)=>`<div class="chk ${on?'on':''}" ${GO(go)}><span>${t}</span></div>`;                       // checkbox
+const O=(t,s='',on,go)=>`<div class="opt ${on?'on':''}" ${GO(go)}><b>${on?'● ':'○ '}${t}</b>${s}</div>`;        // choice
+const seg=(a,on)=>`<div class="seg">${a.map(x=>[x].flat()).map(([x,go],i)=>`<button ${GO(go)} class="${i==on?'on':''}">${i==on?'✓ ':''}${x}</button>`).join('')}</div>`;
+const li=(t,s,go,r='')=>`<button class="li" ${GO(go)}><span>${t}${s?`<small>${s}</small>`:''}</span><span>${r}</span></button>`; // list row
+const E=t=>`<div class="err">! ${t}</div>`,I=t=>`<div class="info">${t}</div>`;                 // error, notice
+const img=t=>`<div class="img">${t}</div>`,body=x=>`<div class="in">${x}</div>`;                // image box, screen body
+const no=n=>`<i class="no">${n}</i>`;                                                            // number inside a screen that points to note n below it
+const sheet=x=>`<div class="dim"><div class="sheet">${x}</div></div>`,dlg=x=>`<div class="dim"><div class="dlg">${x}</div></div>`;
+/* ===== CONTENT START ===== */
+const BOARD={
+ title:'화면 묶음 이름 흑백 스케치 (360×720)',
+ notes:'색, 글자 크기, 간격은 정한 것이 아닙니다. 화면 안의 버튼을 누르면 이어지는 화면으로 갑니다. 버튼이 없는 단계는 화면을 누르면 넘어갑니다. 의견은 “코멘트 달기”를 누르고 원하는 곳을 눌러 적은 뒤, “목록”에서 복사해 보내 주세요.',
+ outside:'(다른 화면)',back:'뒤로',
+ names:{sample_list:'목록',sample_detail:'상세',sample_add:'추가'},  // screen ID: name the user reads
+ options:['안 A'],  // the first is the adopted option. Two or more show the switch button; then give html as [A, B]
+};
+const FRAMES={
+ x_open:frame('','앱 실행',body(img('제품 바깥에서 들어오는 곳'))),
+ list_ok:frame('sample_list','정상',body(H('목록')+li('첫째 항목','보조 정보','detail_ok','›')+P('추가','add_empty'))),
+ detail_ok:frame('sample_detail','정상',bar()+body(H('첫째 항목 '+no(1),'상세 내용이 들어갈 자리')),'정한 것과 물을 것을 적습니다.'),
+ add_empty:frame('sample_add','처음',bar()+body(H('이름을 넣어 주세요')+F('이름','','add_ok')+OFF('저장'))),
+ add_ok:frame('sample_add','입력함',bar('','','list_ok')+body(H('이름을 넣어 주세요')+F('이름','둘째 항목')+P('저장','list_ok'))),
+};
+// '<number> <name>': ['<frame key>><what moves it on>', ...]. When a button or field moves it on, write its full text (its beginning is enough if nothing else on the screen starts the same). Use ~> for an alternative path, and write each branch as its own flow with its own number. #flow-<number> opens the flow, #<screen ID> the screen.
+const FLOWS={
+ '1 항목 보기':['x_open>앱 실행','list_ok>첫째 항목','detail_ok'],
+ '2 항목 추가':['list_ok~>추가','add_empty>이름','add_ok>저장','list_ok'],
+};
+/* ===== CONTENT END ===== */
+
+/* ===== BOARD ENGINE: keep as is ===== */
+const row=document.getElementById('row'),tabs=document.getElementById('tabs'),menu=document.getElementById('menu'),optBtn=document.getElementById('opt');
+const nameOf=s=>BOARD.names[s]||s;
+const frameOf=x=>x.split(/~?>/)[0],flowWith=id=>Object.keys(FLOWS).find(k=>FLOWS[k].some(x=>frameOf(x)==id));
+// The one element that carries step i to the next frame. The arrow and the click both use it; any other button follows its own data-go.
+const nameIn=b=>b.getAttribute('aria-label')||b.textContent.trim().replace(/^[✓●○] /,'');
+function trigger(c,i){const label=cur[i].label,next=cur[i+1]?.id;if(!label||!next)return;const all=[...c.querySelectorAll('[data-go],[data-back]')];
+ const same=b=>nameIn(b)==label,starts=b=>nameIn(b).startsWith(label),goes=b=>'back' in b.dataset?label.startsWith(nameIn(b))&&(b.dataset.go||cur[i-1]?.id)==next:b.dataset.go==next;
+ return all.find(b=>same(b)&&goes(b))||all.find(same)||all.find(b=>starts(b)&&goes(b))||all.find(starts)||all.find(b=>'back' in b.dataset&&goes(b))}
+const htmlOf=f=>Array.isArray(f.h)?f.h[Math.min(option,f.h.length-1)]:f.h;
+let cur=[],now=['f',Object.keys(FLOWS)[0]],option=0,trail=[]; // trail: [kind, key, frame left, frame opened, position left] for each jump out of the view
+function cell(id){const f=FRAMES[id];return `<section class="cell ${f.s?'':'ext'}" data-id="${id}" data-title="${f.s?nameOf(f.s)+' · ':''}${f.t}"><div class="cap"><b>${f.t}</b>${f.s?nameOf(f.s):BOARD.outside}</div><div class="ph">${htmlOf(f)}</div>${f.n.length?`<ol class="n">${f.n.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}</section>`}
+function show(kind,key,hit){now=[kind,key];
+ cur=kind=='f'?FLOWS[key].filter(x=>FRAMES[frameOf(x)]).map(x=>{const [,id,arrow,label]=x.match(/^([^~>]+)(~?>)?(.*)$/);return {id,alt:arrow=='~>',label}}):Object.keys(FRAMES).filter(k=>FRAMES[k].s==key).map(id=>({id}));
+ row.innerHTML=cur.map((c,i)=>cell(c.id)+(i==cur.length-1?'':kind=='f'?`<div class="arrow ${c.alt?'alt':''}">${c.label}<i></i></div>`:'<div class="gap"></div>')).join('');
+ row.querySelectorAll('[data-go],[data-back]').forEach(b=>{if(!b.matches('button,a[href],input,select,textarea,summary')){b.tabIndex=0;b.dataset.press='';if(!b.hasAttribute('role'))b.setAttribute('role','button')}});
+ document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==kind+key));
+ const on=tabs.querySelector('[aria-pressed=true]');tabs.scrollLeft=on.offsetLeft-(tabs.clientWidth-on.offsetWidth)/2;
+ try{history.replaceState(null,'','#'+(kind=='f'?'flow-'+key.split(' ')[0]:key))}catch{} // some preview windows refuse it
+ document.querySelector('main').scrollLeft=0;if(hit)mark(hit)
+ // Each arrow starts level with the element that triggers the action.
+ const cells=[...row.querySelectorAll(':scope>.cell')];row.querySelectorAll(':scope>.arrow').forEach((a,i)=>{const b=trigger(cells[i],i);if(!b)return;const r=b.getBoundingClientRect();a.style.marginTop=Math.max(0,r.top+r.height/2-cells[i].getBoundingClientRect().top-a.offsetHeight)+'px'})}
+function mark(id,from=-1,back){const all=[...row.querySelectorAll(':scope>.cell')];const c=(back?all.slice(0,from).reverse().find(e=>e.dataset.id==id):all.find((e,i)=>e.dataset.id==id&&i>from))||all.find(e=>e.dataset.id==id);if(!c)return false;
+ all.forEach(e=>e.classList.remove('hit'));c.classList.add('hit');c.scrollIntoView({behavior:'smooth',inline:'center',block:'start'});return true}
+row.onclick=e=>{const c=e.target.closest('#row>.cell');if(!c||!e.target.closest('.ph'))return;
+ const i=[...row.querySelectorAll(':scope>.cell')].indexOf(c),next=cur[i+1]?.id,b=e.target.closest('[data-go],[data-back]'),t=trigger(c,i);
+ // A step that no button carries (filling in a form, waiting, closing the app) moves on from a tap anywhere on the screen.
+ if(!b){if(cur[i].label&&!t)mark(next,i);return}
+ if(b==t){mark(next,i);return}
+ const last=trail[trail.length-1];
+ if('back' in b.dataset&&last&&last[3]==c.dataset.id&&(!b.dataset.go||b.dataset.go==last[2])){trail.pop();show(last[0],last[1]);mark(last[2],last[4]-1);return}
+ if('back' in b.dataset&&!b.dataset.go&&now[0]=='f'&&i>0){mark(cur[i-1].id,i-2);return}
+ // Back with no frame before it in this view uses the first flow that has one.
+ const go=b.dataset.go||Object.values(FLOWS).map(f=>f.map(frameOf)).map(f=>f[f.indexOf(c.dataset.id)-1]).find(Boolean);
+ if(!mark(go,i,'back' in b.dataset)&&FRAMES[go]){if(!('back' in b.dataset))trail.push([...now,c.dataset.id,go,i]);openFrame(go)}};
+// The board is drawn with div and span too, so give those the keyboard and screen reader behavior of a button.
+row.onkeydown=e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches('[data-press]')){e.preventDefault();e.target.click()}};
+function openFrame(id){if(!FRAMES[id])return;if(FRAMES[id].s)show('s',FRAMES[id].s,id);else if(flowWith(id))show('f',flowWith(id),id)}
+const tab=(el,kind,key)=>[tabs,document.getElementById(el)].forEach(p=>{const b=document.createElement('button');b.textContent=kind=='s'?nameOf(key):key;b.dataset.k=kind+key;b.onclick=()=>{menu.close();trail=[];show(kind,key);scrollTo(0,0)};p.append(b)});
+const screens=[...new Set(Object.values(FRAMES).map(f=>f.s).filter(Boolean))];
+Object.keys(FLOWS).forEach(k=>tab('ft','f',k));screens.forEach(k=>tab('st','s',k));
+document.title=document.getElementById('mt').textContent=BOARD.title;document.getElementById('notes').textContent=BOARD.notes;
+document.getElementById('all').onclick=()=>menu.showModal();document.getElementById('shut').onclick=()=>menu.close();menu.onclick=e=>{if(e.target==menu)menu.close()};
+// Changing the option keeps the place the viewer is looking at.
+function setOption(n){const m=document.querySelector('main'),x=m.scrollLeft,at=[...row.querySelectorAll(':scope>.cell')].findIndex(c=>c.classList.contains('hit'));option=n;optBtn.textContent=BOARD.options[n];show(...now);m.scrollLeft=x;if(at>=0)row.querySelectorAll(':scope>.cell')[at].classList.add('hit')}
+if(BOARD.options.length>1){optBtn.hidden=false;optBtn.textContent=BOARD.options[0];optBtn.onclick=()=>setOption((option+1)%BOARD.options.length)}
+// Keys that no frame has are listed at the top of the board.
+const missing=[...Object.keys(FLOWS).flatMap(k=>FLOWS[k].map(frameOf).filter(id=>!FRAMES[id]).map(id=>`FLOWS “${k}”: ${id}`)),
+ ...Object.keys(FRAMES).flatMap(k=>[FRAMES[k].h].flat().flatMap(h=>[...h.matchAll(/data-go="([^"]*)"/g)].map(m=>m[1]).filter(id=>!FRAMES[id]).map(id=>`data-go “${k}”: ${id}`)))];
+if(missing.length)document.getElementById('warn').textContent='FRAMES에 없는 키\n'+missing.join('\n');
+function route(){trail=[];const h=decodeURIComponent(location.hash.slice(1));if(screens.includes(h)||!Object.keys(FLOWS).length)show('s',screens.includes(h)?h:screens[0]);else show('f',Object.keys(FLOWS).find(k=>'flow-'+k.split(' ')[0]==h)||Object.keys(FLOWS)[0])}
+const preview=location.search=='?preview';document.body.classList.toggle('preview',preview);
+addEventListener('hashchange',route);route();
+/* Click-to-comment. Comments stay in this browser and reach the author only as copied text. */
+const SketchComments = (() => {
+  const T = {
+    add: '코멘트 달기', stop: '코멘트 끝내기', list: n => `목록 ${n}`, hint: '의견을 남길 곳을 누르세요',
+    label: '코멘트', save: '저장', cancel: '취소', del: '지우기', clear: '모두 지우기', title: n => `코멘트 ${n}개`,
+    empty: '아직 코멘트가 없어요. 코멘트 달기를 누르고 화면에서 의견을 남길 곳을 누르세요.',
+    note: '이 브라우저에만 저장돼요. 닫기 전에 복사해 대화창에 붙여 넣어 주세요.',
+    noStore: '이 창에서는 저장되지 않아요. 닫기 전에 꼭 복사해 대화창에 붙여 넣어 주세요.',
+    copy: '모두 복사', copied: '복사했어요. 대화창에 붙여 넣어 주세요.', manual: '자동으로 복사하지 못했어요. 아래 글을 직접 복사해 주세요.',
+    deleted: '지웠어요.', undo: '되돌리기', go: '위치 보기', gone: '화면이나 안이 바뀌어 위치를 보여줄 수 없어요.', at: (t, x, y) => `위치: ${t ? `“${t}”, ` : ''}왼쪽에서 ${x}%, 위에서 ${y}%`, say: '의견', close: '닫기', pin: n => `코멘트 ${n} 열기`,
+  };
+  const CSS = `
+    :host{all:initial}*{box-sizing:border-box;font:15px/1.5 system-ui,sans-serif;color:#111}
+    button{min-height:44px;padding:0 14px;border:1px solid #111;border-radius:8px;background:#fff;cursor:pointer}
+    button.p,button[aria-pressed=true]{background:#111;color:#fff}button:disabled{background:#ddd;border-color:#ddd;color:#555;cursor:default}
+    .bar{position:fixed;right:12px;bottom:12px;z-index:2147483000;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+    .hint{background:#111;color:#fff;border-radius:8px;padding:8px 12px}[hidden]{display:none!important}
+    dialog{width:min(560px,calc(100% - 24px));max-height:85vh;overflow:auto;border:1px solid #333;border-radius:12px;padding:16px;margin:auto auto 12px}
+    dialog::backdrop{background:#0006}h2{font-size:17px;font-weight:700;margin:0 0 4px}p{margin:0 0 10px}.sm{font-size:13px;color:#444}
+    textarea{width:100%;min-height:110px;padding:10px;border:1px solid #666;border-radius:8px;font-size:16px;resize:vertical}
+    .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.row .p{flex:1}
+    ol{list-style:none;margin:0;padding:0}li{border-top:1px solid #ccc;padding:10px 0}li p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}`;
+  let opt, key, items = [], on = false, stored = true, removed = null, ui;
+
+  const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+  const clean = (s, n = 40) => { s = (s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n) + '…' : s; };
+  const canvasOf = s => (opt.canvas && s.querySelector(opt.canvas)) || s;
+  const variantOf = id => (opt.variant ? opt.variant(id) : null);
+  const shown = c => c.variant == null || c.variant === (variantOf(c.screen) ?? opt.option?.());
+  const gone = c => !!opt.exists && !opt.exists(c.screen, c.variant);
+  // The same board may be open in two tabs, so read the stored comments again before every change.
+  const load = () => { if (stored) try { items = JSON.parse(localStorage.getItem(key)) || []; } catch {} };
+  const change = fn => { load(); items = fn(items); save(); };
+  const save = () => { try { localStorage.setItem(key, JSON.stringify(items)); } catch { stored = false; } draw(); };
+
+  function text() {
+    return [`# ${document.title} · ${T.title(items.length)}`, ...items.map((c, i) =>
+      `\n${i + 1}. [${c.screen}] ${c.title}${c.context ? ` (${c.context})` : ''}\n   ${T.at(c.target, c.x, c.y)}\n   ${T.say}: ${c.text.replace(/\n/g, '\n   ')}`)].join('\n');
+  }
+
+  function draw() {
+    document.querySelectorAll('.sc-pin').forEach(p => p.remove());
+    document.querySelectorAll(opt.screen).forEach(s => {
+      const canvas = canvasOf(s);
+      items.forEach((c, i) => {
+        if (c.screen !== s.dataset.id || !shown(c)) return;
+        if (getComputedStyle(canvas).position === 'static') canvas.style.position = 'relative';
+        const pin = el('button', { className: 'sc-pin', type: 'button', textContent: i + 1 });
+        pin.setAttribute('aria-label', T.pin(i + 1));
+        pin.style.cssText = `position:absolute;left:clamp(0px,calc(${c.x}% - 14px),calc(100% - 28px));top:clamp(0px,calc(${c.y}% - 14px),calc(100% - 28px));z-index:3;width:28px;height:28px;min-height:0;padding:0;border:2px solid #fff;border-radius:50%;background:#c2185b;color:#fff;font:700 13px/1 system-ui;cursor:pointer`;
+        pin.comment = c;
+        pin.onclick = e => { e.stopPropagation(); edit(c); };
+        canvas.append(pin);
+      });
+    });
+    ui.list.textContent = T.list(items.length);
+  }
+
+  function setMode(v) {
+    on = v;
+    ui.mode.textContent = on ? T.stop : T.add;
+    ui.mode.setAttribute('aria-pressed', on);
+    ui.hint.hidden = !on;
+  }
+
+  function edit(c, isNew) {
+    const area = el('textarea', { value: c.text }), ok = el('button', { className: 'p', textContent: T.save, disabled: !c.text.trim() });
+    area.setAttribute('aria-label', T.label);
+    area.oninput = () => { ok.disabled = !area.value.trim(); };
+    const done = () => { if (ok.disabled) return; c.text = area.value.trim(); change(l => l.some(x => x.id === c.id) ? l.map(x => x.id === c.id ? c : x) : [...l, c]); ui.dialog.close(); };
+    ok.onclick = done;
+    area.onkeydown = e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) done(); };
+    const row = el('div', { className: 'row' }, ok, el('button', { textContent: T.cancel, onclick: () => ui.dialog.close() }));
+    if (!isNew) row.append(el('button', { textContent: T.del, onclick: () => { remove(c); openList(); } }));
+    open(el('h2', { textContent: c.title }), el('p', { className: 'sm', textContent: c.target ? `“${c.target}”` : c.screen }), area, row);
+    area.focus();
+  }
+
+  function remove(...cs) { const hit = x => cs.some(c => c.id === x.id); change(l => { removed = l.filter(hit); return l.filter(x => !hit(x)); }); }
+
+  function openList() {
+    const seen = items; // clear only what this list shows; another tab may have added more
+    const status = el('p', { className: 'sm' }); status.setAttribute('role', 'status');
+    const out = el('textarea', { readOnly: true, hidden: true }); out.setAttribute('aria-label', T.copy);
+    if (removed) {
+      const last = removed; removed = null;
+      status.append(T.deleted + ' ', el('button', { textContent: T.undo, onclick: () => { change(l => [...l, ...last.filter(x => !l.some(y => y.id === x.id))].sort((a, b) => a.id - b.id)); openList(); } }));
+    }
+    const copy = async () => {
+      try { await navigator.clipboard.writeText(text()); status.textContent = T.copied; }
+      catch { out.hidden = false; out.value = text(); out.focus(); out.select(); status.textContent = T.manual; }
+    };
+    const list = el('ol', {}, ...items.map((c, i) => el('li', {},
+      el('b', { textContent: `${i + 1}. ${c.title}` }), el('p', { textContent: c.text }), ...(gone(c) ? [el('p', { className: 'sm', textContent: T.gone })] : []),
+      el('div', { className: 'row' }, el('button', { textContent: T.go, disabled: gone(c), onclick: () => { ui.dialog.close(); show(c); } }),
+        el('button', { textContent: T.del, onclick: () => { remove(c); openList(); } })))));
+    open(el('h2', { textContent: T.title(items.length) }),
+      el('p', { className: 'sm', textContent: items.length ? (stored ? T.note : T.noStore) : T.empty }), status, out, list,
+      el('div', { className: 'row' }, el('button', { className: 'p', textContent: T.copy, disabled: !items.length, onclick: copy }),
+        el('button', { textContent: T.clear, disabled: !items.length, onclick: () => { remove(...seen); openList(); } }),
+        el('button', { textContent: T.close, onclick: () => ui.dialog.close() })));
+  }
+
+  const find = id => [...document.querySelectorAll(opt.screen)].find(s => s.dataset.id === id);
+  function show(c) {
+    if ((!find(c.screen) || !shown(c)) && opt.goTo) opt.goTo(c.screen, c.variant);
+    draw();
+    const pin = [...document.querySelectorAll('.sc-pin')].find(p => p.comment.id === c.id);
+    (pin || find(c.screen))?.scrollIntoView({ block: 'center', inline: 'center' });
+  }
+  function open(...kids) { ui.dialog.replaceChildren(...kids); if (!ui.dialog.open) ui.dialog.showModal(); }
+
+  function pick(e) {
+    if (!on || !(e.target instanceof Element) || e.target.closest('.sc-pin')) return;
+    const s = e.target.closest(opt.screen), canvas = s && canvasOf(s);
+    if (!canvas || !canvas.contains(e.target)) return;
+    e.preventDefault(); e.stopPropagation();
+    const r = canvas.getBoundingClientRect(), k = e.detail ? null : e.target.getBoundingClientRect(), px = k ? k.left + k.width / 2 : e.clientX, py = k ? k.top + k.height / 2 : e.clientY; // a key press has no pointer position
+    const pc = (v, size) => Math.round(Math.min(100, Math.max(0, v / size * 100)) * 10) / 10;
+    const near = e.target.closest('button,a,label,li,h1,h2,h3,p,td,th,[data-go],.opt,.chk') || (e.target.children.length ? null : e.target); // null: the space around several elements
+    edit({
+      id: Date.now() + Math.random(), screen: s.dataset.id, title: s.dataset.title || s.dataset.id, context: opt.context ? opt.context() : '', variant: variantOf(s.dataset.id),
+      target: near ? clean(near.innerText) : '', x: pc(px - r.left, r.width), y: pc(py - r.top, r.height), text: '',
+    }, true);
+  }
+
+  function init(options) {
+    opt = options;
+    key = 'sketch-comments:' + location.pathname;
+    load();
+    addEventListener('storage', e => { if (e.key === key || e.key === null) { load(); draw(); } });
+    const host = el('div'), root = host.attachShadow({ mode: 'open' });
+    ui = { hint: el('span', { className: 'hint', textContent: T.hint, hidden: true }), mode: el('button', { onclick: () => setMode(!on) }), list: el('button', { onclick: openList }), dialog: el('dialog') };
+    root.append(el('style', { textContent: CSS }), el('div', { className: 'bar' }, ui.hint, ui.mode, ui.list), ui.dialog);
+    document.body.append(host);
+    document.addEventListener('click', pick, true);
+    // The board may redraw its screens. Put the pins back, but ignore the changes that drawing pins makes.
+    new MutationObserver(list => {
+      const own = n => n.nodeType === 1 && n.classList.contains('sc-pin');
+      if (!list.every(m => [...m.addedNodes, ...m.removedNodes].every(own))) draw();
+    }).observe(document.body, { childList: true, subtree: true });
+    setMode(false); draw();
+  }
+  return { init, text };
+})();
+if(!preview)SketchComments.init({screen:'#row>.cell',canvas:'.ph',variant:id=>Array.isArray(FRAMES[id]?.h)?BOARD.options[option]:null,option:()=>BOARD.options[option],
+ exists:(id,v)=>!!FRAMES[id]&&(v==null||BOARD.options.includes(v)),
+ goTo:(id,v)=>{const n=BOARD.options.indexOf(v);if(n>=0&&n!=option)setOption(n);if(!cur.some(c=>c.id==id))openFrame(id)},context:()=>[now[1],BOARD.options.length>1?BOARD.options[option]:''].filter(Boolean).join(' · ')});
+</script></body></html>

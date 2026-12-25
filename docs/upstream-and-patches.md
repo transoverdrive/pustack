@@ -35,7 +35,7 @@
 |---|---|
 | 원문 유지(pstack 상류 파일) | 479 |
 | 본문 patch | 56 |
-| 신규(아래 표) | 60 |
+| 신규(아래 표) | 61 |
 | 신규: 스킬별 Codex 정책 `agents/openai.yaml`(직접 입력 전용, `allow_implicit_invocation: false` 두 줄). `deslop`의 것은 위 행에 들어 있다 | 57 |
 | 삭제(상류 파일) | 16 |
 
@@ -152,6 +152,7 @@
 | `skills/ux-mode/templates/registry.md` | 신규 | 2026-12-14 UX 세 스킬 |
 | `skills/ux-mode/templates/screen.md` | 신규 | 2026-12-14 UX 세 스킬 |
 | `skills/ux-mode/templates/screens-index.md` | 신규 | 2026-12-14 UX 세 스킬 |
+| `skills/ux-mode/templates/sketch-board.html` | 신규 | 2026-12-25 고정된 스케치 틀 |
 | `skills/ux-mode/templates/tokens.md` | 신규 | 2026-12-14 UX 세 스킬 |
 | `skills/poteto-mode/playbooks/ui-conformance.md` | 신규 | 2026-12-17 시험 결과(B6) |
 | `templates/planning/epic-detail.md` | 신규 | §6 E0b |
@@ -292,3 +293,13 @@ KO 정본 확정 뒤 EN을 12월 4일 중간 수정본에서 고쳐 가지 않�
 - `skills/ux-mode/playbooks/realize.md`: 「출시 화면의 작은 모양 수정」을 더했다.
 - `skills/ux-mode/SKILL.md` 「시작 전」: 이 경로는 DS 상태 선언, DS나 화면 정의의 위치 선언, DS 정의가 없어도 진행한다.
 - `skills/poteto-mode/playbooks/ui-conformance.md` 절차 4·5: `realize`에 따라 갤러리에 등록하지 않은 화면을 뺀다.
+
+## 2026-12-25 고정된 스케치 틀
+
+스케치마다 보는 도구를 새로 만들어 목록이 화면을 가리고, 겹치는 제목과 버튼이 남는 일을 줄이려고 고쳤다(EN·KO). 상류에서 가져온 것은 없다.
+
+- 새 파일: `skills/ux-mode/templates/sketch-board.html`. 한 줄 흐름 목록, 안 전환, 위치를 눌러 적는 코멘트가 들어 있다. KO와 함께 쓴다.
+- `skills/ux-mode/playbooks/sketch.md`: 2단계는 틀을 복사해 쓰고, 4단계와 완료 조건에 클릭 확인과 중복 확인을 더했다. 중간에 보여줄 때도 상태마다 제목과 행동을 목록으로 뽑아 대조하고, 필요한 이유가 없는 행동은 뺀다. 안 전환 버튼을 새로 만들지 말라고 적은 것은 `prototype.md` 4단계가 만들라고 하기 때문이다. 화면 크기가 여럿이면 크기마다 보드와 링크를 둔다. 흐름 화살표에는 틀이 누를 요소를 찾을 수 있게 그 요소의 문구를 붙인다.
+- `skills/ux-mode/templates/screen.md` 「lo-fi 시안」 칸: 화면 크기마다 링크를 적는다.
+- `skills/ux-mode/references/flow-ia.md` 「중복」: 겹치는 헤더 제목과 본문 제목, 뒤로나 닫기와 같은 일만 하는 버튼을 중복에 넣고, 남길 행동을 적었다.
+- `skills/ux-mode/references/form.md` 「단계 표시」: 단계 수가 달라지면 틀린 숫자를 보이지 않고, 본문 제목만으로 어느 단계인지 알 수 없을 때만 이름을 보인다.
