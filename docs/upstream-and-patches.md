@@ -315,3 +315,7 @@ KO 정본 확정 뒤 EN을 12월 4일 중간 수정본에서 고쳐 가지 않�
 - 같은 날 실제로 써 본 세션들의 의견으로 보완: `sketch.md`에 로컬 서버로 여는 때, 커밋 전 보드의 주인 확인, 캡처를 허용하지 않는 프로젝트의 완료 판정(`N/A`), 저장소 밖에 있는 정의 초안의 링크를 더했다. `sketch-index.html`은 파일로 열어 하나도 읽지 못했을 때 그 원인과 여는 방법을 먼저 보인다.
 - `integrations/project-contract.md`: 선택 선언 「시안 위치」를 더했다. 없으면 화면 정의 위치의 `sketches/`다.
 - `skills/ux-mode/templates/screen.md` 「lo-fi 시안」 칸: 링크를 시안 위치 기준으로 적는다.
+
+## 2026-12-26 WBS 화면의 완료 표시
+
+`skills/poteto-mode/scripts/wbs/wbs.py`의 `html --issues`가 완료로 닫힌 Issue의 작업 이름에 취소선을 긋는다. 상류에서 가져온 것은 없다.

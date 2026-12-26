@@ -626,8 +626,9 @@ def make_html(w, args):
 
     def card(k, button):
         t = w.tasks[k]
-        body = f"<b>{k}</b> {e(t.name)}" + (f" <i>{label['approval']}</i>" if t.approval else "")
         state = states.get(k)
+        name = f"<b>{k}</b> {e(t.name)}"
+        body = (f"<s>{name}</s>" if state == "done" else name) + (f" <i>{label['approval']}</i>" if t.approval else "")
         if state in ("done", "dropped"):
             body += f' <em>{label[state]}</em>'
         if not button or w.begin[k] != w.end[k]:
