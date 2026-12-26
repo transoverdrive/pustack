@@ -319,3 +319,11 @@ KO 정본 확정 뒤 EN을 12월 4일 중간 수정본에서 고쳐 가지 않�
 ## 2026-12-26 WBS 화면의 완료 표시
 
 `skills/poteto-mode/scripts/wbs/wbs.py`의 `html --issues`가 완료로 닫힌 Issue의 작업 이름에 취소선을 긋는다. 상류에서 가져온 것은 없다.
+
+## 2026-12-26 Lean 4 같은 증명 언어 저장소 지원
+
+증명 언어로 된 저장소에서 빈 증명을 통과로 보거나, 증명이 있는 코드에 모델을 따로 만들거나, 정답 표본에 규칙을 끼워 맞추는 일을 막으려고 고쳤다(EN·KO). 상류에서 가져온 것은 없다.
+
+- `references/common/testing.md` 「정적 검사」: Lean 4 행, 빈 증명 검사, Lean의 lint 설정, 기본 빌드 대상에서 빠진 파일의 빌드를 더했다. 명령과 설정은 Lean 4.37.1에서 확인했다.
+- `skills/poteto-mode/playbooks/hillclimb.md` 1단계: 정답 표본과의 일치율을 올리려고 판정 규칙, 정책, 문턱값을 바꾸는 데 쓰지 않는다. 속도·메모리·용량 측정은 그대로다.
+- `skills/create-formal-verification-skill/SKILL.md` 「질문이 도구를 고르게 한다」: 검증할 제품 코드가 증명 언어면 그 언어의 증명을 먼저 쓴다.
