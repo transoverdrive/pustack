@@ -327,3 +327,10 @@ KO 정본 확정 뒤 EN을 12월 4일 중간 수정본에서 고쳐 가지 않�
 - `references/common/testing.md` 「정적 검사」: Lean 4 행, 빈 증명 검사, Lean의 lint 설정, 기본 빌드 대상에서 빠진 파일의 빌드를 더했다. 명령과 설정은 Lean 4.37.1에서 확인했다.
 - `skills/poteto-mode/playbooks/hillclimb.md` 1단계: 정답 표본과의 일치율을 올리려고 판정 규칙, 정책, 문턱값을 바꾸는 데 쓰지 않는다. 속도·메모리·용량 측정은 그대로다.
 - `skills/create-formal-verification-skill/SKILL.md` 「질문이 도구를 고르게 한다」: 검증할 제품 코드가 증명 언어면 그 언어의 증명을 먼저 쓴다.
+
+## 2026-12-27 lo-fi 시안의 플랫폼별 크기
+
+DS가 없을 때 플랫폼과 상관없는 크기로 그려, 구현하면 한 화면에 들어오는 양이 달라지는 일을 막으려고 고쳤다(EN·KO). 상류에서 가져온 것은 없다.
+
+- `skills/ux-mode/playbooks/sketch.md` 2단계 「크기」: 쓰는 중인 DS, 기존 화면, 승인된 기반 DS, 플랫폼 기본값 순서로 높이·간격·글자 크기만 따른다. 색, 서체, 모양은 여전히 담지 않으며, DS 채택은 `recon`의 승인을 그대로 받는다. iOS와 Android 휴대폰은 보드 하나로 그리고, 골격이 다른 화면만 더한다.
+- `skills/ux-mode/templates/sketch-board.html`: `BOARD.sizes`로 `android`(Material 3), `ios`(Apple HIG), `desktop`(shadcn/ui)을 고른다. 값은 `skills/ux-mode/references/systems/`에서 왔다. HIG는 바와 버튼의 높이를 공개하지 않아 글자 크기만 바꾼다.
